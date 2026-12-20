@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>India Car Catalogue — December 2026 Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0a0f1c;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Tier Card Styling */
+    .card-Mainstream {
+      background: linear-gradient(165deg, #131b2e 0%, #0d1322 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+    }
+    .card-Mainstream:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      box-shadow: 0 12px 32px -10px rgba(56, 189, 248, 0.22);
+    }
+
+    .card-EV {
+      background: linear-gradient(165deg, #0b1f2a 0%, #08131d 100%);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .card-EV:hover {
+      border-color: rgba(6, 182, 212, 0.75);
+      box-shadow: 0 12px 32px -10px rgba(16, 185, 129, 0.28);
+    }
+
+    .card-Luxury {
+      background: linear-gradient(165deg, #181511 0%, #0e0c0a 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+    }
+    .card-Luxury:hover {
+      border-color: rgba(212, 175, 55, 0.8);
+      box-shadow: 0 12px 32px -10px rgba(212, 175, 55, 0.22);
+    }
+
+    .card-Supercar {
+      background: linear-gradient(165deg, #210f14 0%, #11080a 100%);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+    }
+    .card-Supercar:hover {
+      border-color: rgba(239, 68, 68, 0.85);
+      box-shadow: 0 12px 32px -10px rgba(239, 68, 68, 0.28);
+    }
+
+    /* Smooth Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #0a0f1c; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+    /* Print / Save as Magazine PDF */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .section-banner {
+        break-after: avoid;
+        page-break-after: avoid;
+        background: #0f172a !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .car-card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .car-card h3, .car-card .price-ex { color: #0f172a !important; }
+      .car-card .text-slate-400, .car-card .text-slate-300 { color: #475569 !important; }
+      .cards-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- COMPACT MAGAZINE MASTHEAD -->
+  <header class="border-b border-slate-800/80 bg-gradient-to-b from-[#0f172a] to-[#0a0f1c]">
+    <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-300">
+            <span>December 2026 Collector's Edition</span>
+            <span>•</span>
+            <span>Pune, Maharashtra</span>
+          </div>
+          <h1 class="mt-2 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            INDIA CAR CATALOGUE
+          </h1>
+          <p class="mt-1 text-xs text-slate-400 sm:text-sm">
+            36 Active Manufacturers • 240 Passenger Vehicles • Live Photography &amp; Pune On-Road Estimator
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap items-center gap-2">
+          <div class="inline-flex items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span>Photos: <strong id="photoLoadedCount" class="text-white">0</strong> / <span id="photoTotalCount">240</span></span>
+          </div>
+          <button type="button" onclick="loadAllVisiblePhotos()" class="rounded-lg border border-cyan-400/40 bg-cyan-500/15 px-3 py-1.5 text-xs font-semibold text-cyan-200 transition hover:bg-cyan-500/25">
+            Load Visible Photos
+          </button>
+          <button type="button" onclick="window.print()" class="rounded-lg border border-amber-400/40 bg-amber-500/15 px-3 py-1.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25">
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ULTRA-COMPACT AUTO-HIDING STICKY FILTER BAR -->
+  <section id="filterBar" class="no-print sticky top-0 z-30 border-b border-slate-800/90 bg-[#0a0f1c]/95 shadow-lg backdrop-blur-md transition-transform duration-300 ease-in-out will-change-transform">
+    <div class="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
+      <!-- Mobile toggle row -->
+      <div class="flex items-center justify-between gap-2 md:hidden">
+        <input id="searchInputMobile" type="text" placeholder="Search 240 models or 36 brands..." class="w-full rounded-lg border border-slate-700/80 bg-slate-900 px-3 py-1.5 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none" />
+        <button id="mobileFilterToggle" type="button" class="shrink-0 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-amber-300">
+          Filters ▾
+        </button>
+      </div>
+
+      <!-- Single sleek row on desktop, collapsible on mobile -->
+      <div id="filterControls" class="mt-2 hidden flex-wrap items-center gap-1.5 md:mt-0 md:flex">
+        <input id="searchInput" type="text" placeholder="Search model or brand..." class="hidden w-44 rounded-lg border border-slate-700/80 bg-slate-900 px-2.5 py-1.5 text-xs text-white placeholder-slate-400 focus:border-amber-400 focus:outline-none md:block lg:w-52" />
+
+        <select id="brandFilter" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none">
+          <option value="ALL">All 36 Brands</option>
+        </select>
+
+        <select id="categoryFilter" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none">
+          <option value="ALL">All 19 Categories</option>
+        </select>
+
+        <select id="fuelFilter" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none">
+          <option value="ALL">All Fuels</option>
+          <option value="Petrol">Petrol</option>
+          <option value="Diesel">Diesel</option>
+          <option value="CNG">CNG</option>
+          <option value="Hybrid">Hybrid</option>
+          <option value="Electric">Electric (EV)</option>
+        </select>
+
+        <select id="budgetFilter" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none">
+          <option value="ALL">All Budgets</option>
+          <option value="UNDER10">Under ₹10L</option>
+          <option value="10TO25">₹10L – ₹25L</option>
+          <option value="25TO60">₹25L – ₹60L</option>
+          <option value="60TO150">₹60L – ₹1.5Cr</option>
+          <option value="ABOVE150">Above ₹1.5Cr</option>
+        </select>
+
+        <select id="tierFilter" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none">
+          <option value="ALL">All Tiers</option>
+          <option value="Mainstream">Mainstream</option>
+          <option value="EV">EV</option>
+          <option value="Luxury">Luxury</option>
+          <option value="Supercar">Supercar</option>
+        </select>
+
+        <select id="statusFilter" class="rounded-lg border border-slate-700/80 bg-slate-900 px-2 py-1.5 text-xs text-slate-200 focus:border-amber-400 focus:outline-none">
+          <option value="ALL">All Status</option>
+          <option value="Active">Active</option>
+          <option value="New 2026">New 2026</option>
+          <option value="Limited CBU">Limited CBU</option>
+        </select>
+
+        <div class="ml-auto flex items-center gap-1.5">
+          <span class="text-[11px] text-slate-400"><strong id="visibleCount" class="text-white">240</strong> / 240</span>
+          <button id="resetBtn" type="button" class="hidden rounded-md border border-slate-700 px-2 py-1 text-[11px] text-slate-300 hover:border-slate-500 hover:text-white">Reset</button>
+          <div class="inline-flex rounded-lg border border-slate-800 bg-slate-900 p-0.5 text-[11px]">
+            <button id="viewSectionBtn" type="button" class="rounded-md bg-amber-500/20 px-2 py-1 font-semibold text-amber-300">Magazine</button>
+            <button id="viewGridBtn" type="button" class="rounded-md px-2 py-1 font-medium text-slate-400 hover:text-white">Grid</button>
+          </div>
+          <button id="hideFilterBtn" type="button" class="hidden rounded-md border border-slate-700 bg-slate-800/80 px-2 py-1 text-[11px] font-semibold text-slate-300 hover:text-white" title="Hide Filter Bar">✕ Hide</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING FILTERS & SEARCH BUTTON (Shown when filter bar auto-hides on scroll) -->
+  <button id="floatingFilterBtn" type="button" class="no-print pointer-events-none fixed right-4 top-4 z-40 inline-flex -translate-y-4 items-center gap-2 rounded-full border border-amber-400/60 bg-[#0d1424]/95 px-4 py-2 text-xs font-semibold text-amber-200 opacity-0 shadow-2xl shadow-black/80 backdrop-blur-md transition-all duration-300 hover:border-amber-300 hover:bg-slate-900">
+    <span>🔍 Filters &amp; Search</span>
+  </button>
+
+  <!-- MAIN CATALOGUE CONTENT -->
+  <main id="catalogueContainer" class="mx-auto max-w-7xl px-4 py-6 pb-28 sm:px-6 lg:px-8"></main>
+
+  <!-- FOOTER DISCLOSURE & SOURCES -->
+  <footer class="border-t border-slate-800/80 bg-[#070b14] py-10 text-slate-400">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <h4 class="font-serif text-base font-bold text-amber-300">Excluded / Unconfirmed Brands (Dec 2026)</h4>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            <strong>Ford, Chevrolet, Fiat, Datsun, and Mitsubishi</strong> are excluded because they do not maintain active new passenger vehicle lineups in India. <strong>Jaguar</strong> is held out of the active catalogue pending dealer confirmation ahead of its next-generation all-electric lineup transition.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-5">
+          <h4 class="font-serif text-base font-bold text-white">Pune Pricing Methodology &amp; Data Sources</h4>
+          <p class="mt-2 text-xs leading-relaxed text-slate-300">
+            Market data cross-referenced against <strong>CarWale, CarDekho, Autocar India, ZigWheels, and Official OEM Websites</strong> (December 2026). Pune (Maharashtra) on-road estimates add MH Road Tax (0% for EVs, slab-based 11–15% for Petrol/Diesel/Hybrid), Registration/FASTag, Insurance, and 1% TCS above ₹10 Lakh. Unverified or dealer-quote models are marked <em>Not verified</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- STICKY 4-CAR COMPARISON DRAWER -->
+  <div id="compareDrawer" class="no-print fixed bottom-0 left-0 right-0 z-40 hidden border-t border-amber-500/40 bg-[#0b1221]/95 px-4 py-2.5 shadow-2xl backdrop-blur-lg">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+      <div id="compareChips" class="flex flex-wrap items-center gap-2"></div>
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="clearCompare()" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800">Clear</button>
+        <button type="button" onclick="openCompareModal()" class="rounded-lg bg-amber-500 px-4 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-400">
+          Compare (<span id="compareCount">0</span>/4)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VEHICLE DETAIL, MULTI-PHOTO GALLERY & PUNE PRICE MODAL -->
+  <div id="detailModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-2 backdrop-blur-sm sm:p-4">
+    <div id="detailModalCard" class="relative max-h-[94vh] w-full max-w-5xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0d1424] shadow-2xl">
+      <button type="button" onclick="closeDetailModal()" class="absolute right-3 top-3 z-30 rounded-full border border-slate-700 bg-slate-900/90 px-2.5 py-1 text-sm font-bold text-slate-300 hover:bg-slate-800 hover:text-white" title="Close (Esc)">✕</button>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 4-CAR COMPARISON MODAL -->
+  <div id="compareModal" class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-6xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0d1424] p-5 shadow-2xl">
+      <div class="mb-4 flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-amber-400">Side-by-Side Matrix</p>
+          <h2 class="font-serif text-xl font-bold text-white">Vehicle Comparison</h2>
+        </div>
+        <button type="button" onclick="closeCompareModal()" class="rounded-full bg-slate-800 px-3 py-1 text-sm text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div id="compareModalBody" class="overflow-x-auto"></div>
+    </div>
+  </div>
+
+  <!-- TOAST MESSAGE -->
+  <div id="toast" class="no-print pointer-events-none fixed right-4 top-16 z-50 translate-y-2 rounded-xl border border-amber-500/40 bg-slate-900/95 px-4 py-2 text-xs font-semibold text-amber-200 opacity-0 shadow-xl transition-all duration-300"></div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 19 CATEGORIES
+    // =========================================================================
+    const CATEGORIES = [
+      "Hatchbacks", "Premium Hatchbacks", "Compact Sedans", "Executive Sedans",
+      "Compact SUVs", "Mid-Size SUVs", "Full-Size SUVs", "SUVs", "MUVs & MPVs",
+      "Electric Vehicles", "Hybrid Vehicles", "Luxury Sedans", "Luxury SUVs",
+      "Coupes", "Convertibles", "Sports Cars", "Supercars & Hypercars",
+      "Pickup Trucks", "Vans & People Movers"
+    ];
+
+    // =========================================================================
+    // 2. COMPLETE 240-VEHICLE DATASET (ALL 36 BRANDS)
+    // Format: [brand, model, category, fuel, exMinLakhs, exMaxLakhs, tier, status, power, trans, seats, efficiency, wikiTitle]
+    // =========================================================================
+    const RAW_DATA = [
+      // 1. MARUTI SUZUKI (17)
+      ["Maruti Suzuki","Alto K10","Hatchbacks","Petrol / CNG",4.09,6.05,"Mainstream","Active","66 bhp","5MT / AMT","5","24.39 kmpl","Suzuki_Alto"],
+      ["Maruti Suzuki","S-Presso","Hatchbacks","Petrol / CNG",4.26,6.12,"Mainstream","Active","66 bhp","5MT / AMT","5","24.76 kmpl","Suzuki_S-Presso"],
+      ["Maruti Suzuki","Celerio","Hatchbacks","Petrol / CNG",5.36,7.09,"Mainstream","Active","66 bhp","5MT / AMT","5","26.68 kmpl","Suzuki_Celerio"],
+      ["Maruti Suzuki","Wagon R","Hatchbacks","Petrol / CNG",5.54,7.38,"Mainstream","Active","66–89 bhp","5MT / AMT","5","25.19 kmpl","Suzuki_Wagon_R"],
+      ["Maruti Suzuki","Swift","Hatchbacks","Petrol / CNG",5.84,8.96,"Mainstream","Active","80 bhp","5MT / AMT","5","25.75 kmpl","Suzuki_Swift"],
+      ["Maruti Suzuki","Dzire","Compact Sedans","Petrol / CNG",6.79,10.14,"Mainstream","Active","80 bhp","5MT / AMT","5","25.71 kmpl","Suzuki_Dzire"],
+      ["Maruti Suzuki","Baleno","Premium Hatchbacks","Petrol / CNG",6.66,9.88,"Mainstream","Active","89 bhp","5MT / AMT","5","22.94 kmpl","Suzuki_Baleno_(2015)"],
+      ["Maruti Suzuki","Fronx","Compact SUVs","Petrol / CNG",7.52,13.04,"Mainstream","Active","89–99 bhp","5MT / AMT / 6AT","5","22.89 kmpl","Suzuki_Fronx"],
+      ["Maruti Suzuki","Brezza","Compact SUVs","Petrol / CNG",7.55,13.76,"Mainstream","Active","102 bhp","5MT / 6AT","5","19.89 kmpl","Suzuki_Vitara_Brezza"],
+      ["Maruti Suzuki","Grand Vitara","Mid-Size SUVs","Hybrid / Petrol",10.99,20.09,"Mainstream","Active","102–114 bhp","5MT / 6AT / e-CVT","5","27.97 kmpl","Suzuki_Grand_Vitara"],
+      ["Maruti Suzuki","Victoris","Mid-Size SUVs","Hybrid / Petrol",10.60,20.22,"Mainstream","New 2026","102–114 bhp","5MT / 6AT / e-CVT","5","27.5 kmpl","Maruti_Suzuki"],
+      ["Maruti Suzuki","Ertiga","MUVs & MPVs","Petrol / CNG",8.69,13.03,"Mainstream","Active","102 bhp","5MT / 6AT","7","20.51 kmpl","Suzuki_Ertiga"],
+      ["Maruti Suzuki","XL6","MUVs & MPVs","Petrol / CNG",11.61,14.77,"Mainstream","Active","102 bhp","5MT / 6AT","6","20.97 kmpl","Suzuki_XL7"],
+      ["Maruti Suzuki","Invicto","Hybrid Vehicles","Hybrid",25.21,28.92,"Mainstream","Active","184 bhp","e-CVT","7 / 8","23.24 kmpl","Toyota_Innova"],
+      ["Maruti Suzuki","Jimny","SUVs","Petrol",12.74,14.95,"Mainstream","Active","103 bhp","5MT / 4AT","4","16.94 kmpl","Suzuki_Jimny"],
+      ["Maruti Suzuki","Eeco","Vans & People Movers","Petrol / CNG",5.32,6.58,"Mainstream","Active","80 bhp","5MT","5 / 7","19.71 kmpl","Suzuki_Carry"],
+      ["Maruti Suzuki","e Vitara","Electric Vehicles","Electric",16.19,21.29,"EV","New 2026","142–181 bhp","Single-Speed","5","500+ km","Suzuki_e_Vitara"],
+
+      // 2. TATA MOTORS (14)
+      ["Tata Motors","Tiago","Hatchbacks","Petrol / CNG",5.00,8.75,"Mainstream","Active","85 bhp","5MT / AMT","5","20.09 kmpl","Tata_Tiago"],
+      ["Tata Motors","Tigor","Compact Sedans","Petrol / CNG",6.00,9.40,"Mainstream","Active","85 bhp","5MT / AMT","5","19.6 kmpl","Tata_Tigor"],
+      ["Tata Motors","Altroz","Premium Hatchbacks","Petrol / Diesel / CNG",6.65,11.35,"Mainstream","Active","88–118 bhp","5MT / 6DCA","5","23.64 kmpl","Tata_Altroz"],
+      ["Tata Motors","Punch","Compact SUVs","Petrol / CNG",5.80,10.84,"Mainstream","Active","87 bhp","5MT / AMT","5","20.09 kmpl","Tata_Punch"],
+      ["Tata Motors","Nexon","Compact SUVs","Petrol / Diesel / CNG",8.00,15.60,"Mainstream","Active","118 bhp","5MT / 6MT / 7DCA","5","24.08 kmpl","Tata_Nexon"],
+      ["Tata Motors","Curvv","Mid-Size SUVs","Petrol / Diesel",10.00,19.00,"Mainstream","Active","118–123 bhp","6MT / 7DCA","5","Not verified","Tata_Curvv"],
+      ["Tata Motors","Sierra","Mid-Size SUVs","Petrol / Diesel",11.49,21.69,"Mainstream","New 2026","123–168 bhp","6MT / 6AT","5","Not verified","Tata_Sierra"],
+      ["Tata Motors","Harrier","Mid-Size SUVs","Diesel",14.99,26.44,"Mainstream","Active","168 bhp","6MT / 6AT","5","16.8 kmpl","Tata_Harrier"],
+      ["Tata Motors","Safari","Full-Size SUVs","Diesel",15.49,27.34,"Mainstream","Active","168 bhp","6MT / 6AT","6 / 7","16.3 kmpl","Tata_Safari"],
+      ["Tata Motors","Tiago EV","Electric Vehicles","Electric",6.99,10.75,"EV","Active","60–74 bhp","Single-Speed","5","250–315 km","Tata_Tiago"],
+      ["Tata Motors","Punch EV","Electric Vehicles","Electric",9.89,13.09,"EV","Active","80–120 bhp","Single-Speed","5","315–421 km","Tata_Punch"],
+      ["Tata Motors","Nexon EV","Electric Vehicles","Electric",12.49,18.97,"EV","Active","127–142 bhp","Single-Speed","5","275–489 km","Tata_Nexon"],
+      ["Tata Motors","Curvv EV","Electric Vehicles","Electric",18.24,20.85,"EV","Active","148–165 bhp","Single-Speed","5","502–585 km","Tata_Curvv"],
+      ["Tata Motors","Harrier EV","Electric Vehicles","Electric",21.89,31.72,"EV","New 2026","Not verified","Single-Speed","5","500+ km","Tata_Harrier"],
+
+      // 3. MAHINDRA (13)
+      ["Mahindra","XUV 3XO","Compact SUVs","Petrol / Diesel",7.79,15.49,"Mainstream","Active","110–129 bhp","6MT / 6AT / AMT","5","20.6 kmpl","Mahindra_XUV300"],
+      ["Mahindra","Bolero","SUVs","Diesel",9.79,10.91,"Mainstream","Active","75 bhp","5MT","7","16.0 kmpl","Mahindra_Bolero"],
+      ["Mahindra","Bolero Neo","Compact SUVs","Diesel",9.95,12.15,"Mainstream","Active","98 bhp","5MT","7","17.29 kmpl","Mahindra_TUV300"],
+      ["Mahindra","Bolero Neo Plus","Full-Size SUVs","Diesel",11.39,12.49,"Mainstream","Active","118 bhp","6MT","9","Not verified","Mahindra_TUV300"],
+      ["Mahindra","Thar","SUVs","Petrol / Diesel",11.35,17.60,"Mainstream","Active","117–150 bhp","6MT / 6AT","4","15.2 kmpl","Mahindra_Thar"],
+      ["Mahindra","Thar Roxx","SUVs","Petrol / Diesel",12.99,22.49,"Mainstream","Active","150–175 bhp","6MT / 6AT","5","15.2 kmpl","Mahindra_Thar"],
+      ["Mahindra","Scorpio Classic","Mid-Size SUVs","Diesel",13.62,17.42,"Mainstream","Active","130 bhp","6MT","7 / 9","15.0 kmpl","Mahindra_Scorpio"],
+      ["Mahindra","Scorpio-N","Full-Size SUVs","Petrol / Diesel",13.69,25.49,"Mainstream","Active","172–200 bhp","6MT / 6AT","6 / 7","15.4 kmpl","Mahindra_Scorpio-N"],
+      ["Mahindra","XUV 7XO","Full-Size SUVs","Petrol / Diesel",13.99,25.94,"Mainstream","New 2026","182–200 bhp","6MT / 6AT","5 / 7","16.5 kmpl","Mahindra_XUV700"],
+      ["Mahindra","XEV 9e","Electric Vehicles","Electric",22.75,31.20,"EV","Active","228–282 bhp","Single-Speed","5","542–656 km","Mahindra_XEV_9e"],
+      ["Mahindra","BE 6","Electric Vehicles","Electric",15.45,27.70,"EV","Active","228–282 bhp","Single-Speed","5","535–682 km","Mahindra_BE_6"],
+      ["Mahindra","XEV 9S","Electric Vehicles","Electric",16.64,30.90,"EV","New 2026","228–282 bhp","Single-Speed","7","550+ km","Mahindra_XEV_9e"],
+      ["Mahindra","XUV400 EV","Electric Vehicles","Electric",15.49,17.69,"EV","Active","148 bhp","Single-Speed","5","375–456 km","Mahindra_XUV400"],
+
+      // 4. HYUNDAI (12)
+      ["Hyundai","Grand i10 Nios","Hatchbacks","Petrol / CNG",5.92,8.56,"Mainstream","Active","82 bhp","5MT / AMT","5","20.7 kmpl","Hyundai_i10"],
+      ["Hyundai","i20","Premium Hatchbacks","Petrol",7.04,11.21,"Mainstream","Active","82–118 bhp","5MT / IVT / 7DCT","5","20.0 kmpl","Hyundai_i20"],
+      ["Hyundai","Aura","Compact Sedans","Petrol / CNG",6.49,9.05,"Mainstream","Active","82 bhp","5MT / AMT","5","20.5 kmpl","Hyundai_Aura"],
+      ["Hyundai","Exter","Compact SUVs","Petrol / CNG",6.13,10.43,"Mainstream","Active","82 bhp","5MT / AMT","5","19.4 kmpl","Hyundai_Exter"],
+      ["Hyundai","Venue","Compact SUVs","Petrol / Diesel",7.94,13.53,"Mainstream","Active","82–118 bhp","5MT / 6MT / 7DCT","5","24.2 kmpl","Hyundai_Venue"],
+      ["Hyundai","Creta","Mid-Size SUVs","Petrol / Diesel",10.96,20.48,"Mainstream","Active","113–158 bhp","6MT / IVT / 6AT / 7DCT","5","21.8 kmpl","Hyundai_Creta"],
+      ["Hyundai","Creta N Line","Mid-Size SUVs","Petrol",16.82,20.45,"Mainstream","Active","158 bhp","6MT / 7DCT","5","18.4 kmpl","Hyundai_Creta"],
+      ["Hyundai","Creta Electric","Electric Vehicles","Electric",19.01,26.53,"EV","New 2026","133–169 bhp","Single-Speed","5","390–473 km","Hyundai_Creta"],
+      ["Hyundai","Verna","Executive Sedans","Petrol",11.00,17.42,"Mainstream","Active","113–158 bhp","6MT / IVT / 7DCT","5","20.6 kmpl","Hyundai_Accent"],
+      ["Hyundai","Alcazar","Full-Size SUVs","Petrol / Diesel",14.99,21.55,"Mainstream","Active","114–158 bhp","6MT / 6AT / 7DCT","6 / 7","20.4 kmpl","Hyundai_Alcazar"],
+      ["Hyundai","Tucson","Full-Size SUVs","Petrol / Diesel",29.02,35.94,"Mainstream","Active","154–184 bhp","6AT / 8AT","5","18.0 kmpl","Hyundai_Tucson"],
+      ["Hyundai","IONIQ 5","Electric Vehicles","Electric",46.05,46.05,"EV","Active","215 bhp","Single-Speed","5","631 km","Hyundai_Ioniq_5"],
+
+      // 5. KIA (9)
+      ["Kia","Sonet","Compact SUVs","Petrol / Diesel",8.00,15.77,"Mainstream","Active","82–118 bhp","5MT / 6iMT / 6AT / 7DCT","5","24.1 kmpl","Kia_Sonet"],
+      ["Kia","Syros","Compact SUVs","Petrol / Diesel",9.00,17.80,"Mainstream","New 2026","114–118 bhp","6MT / 6AT / 7DCT","5","20.7 kmpl","Kia_Syros"],
+      ["Kia","Seltos","Mid-Size SUVs","Petrol / Diesel",10.90,21.82,"Mainstream","Active","113–158 bhp","6MT / IVT / 6AT / 7DCT","5","20.7 kmpl","Kia_Seltos"],
+      ["Kia","Carens","MUVs & MPVs","Petrol / Diesel",10.52,19.94,"Mainstream","Active","113–158 bhp","6MT / 6iMT / 6AT / 7DCT","6 / 7","21.0 kmpl","Kia_Carens_(KY)"],
+      ["Kia","Carens Clavis","MUVs & MPVs","Petrol / Diesel",11.39,21.79,"Mainstream","New 2026","113–158 bhp","6MT / 6AT / 7DCT","6 / 7","20.5 kmpl","Kia_Carens_(KY)"],
+      ["Kia","Carens Clavis EV","Electric Vehicles","Electric",null,null,"EV","New 2026","Not verified","Single-Speed","7","450+ km (est.)","Kia_Carens_(KY)"],
+      ["Kia","Carnival","MUVs & MPVs","Diesel",63.90,63.90,"Luxury","Active","190 bhp","8AT","7","14.85 kmpl","Kia_Carnival"],
+      ["Kia","EV6","Electric Vehicles","Electric",65.98,69.41,"EV","Active","321 bhp","Single-Speed","5","708 km","Kia_EV6"],
+      ["Kia","EV9","Electric Vehicles","Electric",129.90,129.90,"EV","Active","379 bhp","Single-Speed","6","561 km","Kia_EV9"],
+
+      // 6. TOYOTA (12)
+      ["Toyota","Glanza","Premium Hatchbacks","Petrol / CNG",6.86,10.00,"Mainstream","Active","89 bhp","5MT / AMT","5","22.94 kmpl","Suzuki_Baleno_(2015)"],
+      ["Toyota","Urban Cruiser Taisor","Compact SUVs","Petrol / CNG",7.74,13.04,"Mainstream","Active","89–99 bhp","5MT / AMT / 6AT","5","22.8 kmpl","Suzuki_Fronx"],
+      ["Toyota","Urban Cruiser Hyryder","Hybrid Vehicles","Hybrid / Petrol",12.82,20.31,"Mainstream","Active","102–114 bhp","5MT / 6AT / e-CVT","5","27.97 kmpl","Toyota_Urban_Cruiser_Hyryder"],
+      ["Toyota","Rumion","MUVs & MPVs","Petrol / CNG",10.44,13.73,"Mainstream","Active","102 bhp","5MT / 6AT","7","20.51 kmpl","Suzuki_Ertiga"],
+      ["Toyota","Innova Crysta","MUVs & MPVs","Diesel",19.99,26.55,"Mainstream","Active","148 bhp","5MT","7 / 8","15.0 kmpl","Toyota_Innova"],
+      ["Toyota","Innova Hycross","Hybrid Vehicles","Hybrid / Petrol",19.59,31.34,"Mainstream","Active","172–184 bhp","CVT / e-CVT","7 / 8","23.24 kmpl","Toyota_Innova"],
+      ["Toyota","Fortuner","Full-Size SUVs","Petrol / Diesel",33.43,51.44,"Mainstream","Active","164–201 bhp","5MT / 6MT / 6AT","7","14.4 kmpl","Toyota_Fortuner"],
+      ["Toyota","Fortuner Legender","Full-Size SUVs","Diesel",43.35,48.77,"Mainstream","Active","201 bhp","6AT","7","14.2 kmpl","Toyota_Fortuner"],
+      ["Toyota","Hilux","Pickup Trucks","Diesel",30.40,37.90,"Mainstream","Active","201 bhp","6MT / 6AT","5","12.5 kmpl","Toyota_Hilux"],
+      ["Toyota","Camry","Hybrid Vehicles","Hybrid",48.00,48.00,"Luxury","Active","227 bhp","e-CVT","5","25.49 kmpl","Toyota_Camry"],
+      ["Toyota","Vellfire","MUVs & MPVs","Hybrid",122.30,132.50,"Luxury","Active","190 bhp","e-CVT","7","19.28 kmpl","Toyota_Alphard"],
+      ["Toyota","Land Cruiser 300","Luxury SUVs","Diesel",210.00,210.00,"Luxury","Active","304 bhp","10AT","5","11.0 kmpl","Toyota_Land_Cruiser"],
+
+      // 7. HONDA (5)
+      ["Honda","Amaze","Compact Sedans","Petrol",8.00,10.90,"Mainstream","Active","89 bhp","5MT / CVT","5","19.46 kmpl","Honda_Amaze"],
+      ["Honda","City","Executive Sedans","Petrol",12.00,16.55,"Mainstream","Active","119 bhp","6MT / CVT","5","18.4 kmpl","Honda_City"],
+      ["Honda","City e:HEV","Hybrid Vehicles","Hybrid",19.00,21.44,"Mainstream","Active","126 bhp","e-CVT","5","27.13 kmpl","Honda_City"],
+      ["Honda","Elevate","Mid-Size SUVs","Petrol",11.69,16.71,"Mainstream","Active","119 bhp","6MT / CVT","5","16.92 kmpl","Honda_Elevate"],
+      ["Honda","ZR-V","Hybrid Vehicles","Hybrid",null,null,"Mainstream","Limited CBU","181 bhp","e-CVT","5","Not verified","Honda_ZR-V"],
+
+      // 8. RENAULT (4)
+      ["Renault","Kwid","Hatchbacks","Petrol",4.70,6.45,"Mainstream","Active","67 bhp","5MT / AMT","5","22.3 kmpl","Renault_Kwid"],
+      ["Renault","Triber","MUVs & MPVs","Petrol",6.00,8.97,"Mainstream","Active","71 bhp","5MT / AMT","7","20.0 kmpl","Renault_Triber"],
+      ["Renault","Kiger","Compact SUVs","Petrol",6.00,11.23,"Mainstream","Active","71–99 bhp","5MT / AMT / CVT","5","20.5 kmpl","Renault_Kiger"],
+      ["Renault","Duster","Mid-Size SUVs","Petrol / Hybrid",null,null,"Mainstream","New 2026","130–154 bhp","6MT / AT","5","Not verified","Dacia_Duster"],
+
+      // 9. NISSAN (3)
+      ["Nissan","Magnite","Compact SUVs","Petrol",6.00,11.50,"Mainstream","Active","71–99 bhp","5MT / AMT / CVT","5","20.0 kmpl","Nissan_Magnite"],
+      ["Nissan","Gravite","MUVs & MPVs","Petrol",5.73,9.09,"Mainstream","New 2026","71 bhp","5MT / AMT","7","19.8 kmpl","Renault_Triber"],
+      ["Nissan","Tekton","Mid-Size SUVs","Petrol / Hybrid",null,null,"Mainstream","New 2026","Not verified","6MT / AT","5","Not verified","Dacia_Duster"],
+
+      // 10. SKODA (5)
+      ["Skoda","Kylaq","Compact SUVs","Petrol",7.89,14.40,"Mainstream","Active","114 bhp","6MT / 6AT","5","19.68 kmpl","Škoda_Kylaq"],
+      ["Skoda","Slavia","Executive Sedans","Petrol",10.69,18.69,"Mainstream","Active","114–148 bhp","6MT / 6AT / 7DSG","5","20.32 kmpl","Škoda_Slavia"],
+      ["Skoda","Kushaq","Mid-Size SUVs","Petrol",10.89,18.79,"Mainstream","Active","114–148 bhp","6MT / 6AT / 7DSG","5","19.76 kmpl","Škoda_Kushaq"],
+      ["Skoda","Kodiaq","Full-Size SUVs","Petrol",46.89,48.69,"Luxury","Active","201 bhp","7DSG","7","14.86 kmpl","Škoda_Kodiaq"],
+      ["Skoda","Octavia RS","Sports Cars","Petrol",49.99,52.00,"Supercar","Limited CBU","261 bhp","7DSG","5","Not verified","Škoda_Octavia"],
+
+      // 11. VOLKSWAGEN (5)
+      ["Volkswagen","Virtus","Executive Sedans","Petrol",10.71,19.40,"Mainstream","Active","114–148 bhp","6MT / 6AT / 7DSG","5","20.8 kmpl","Volkswagen_Virtus"],
+      ["Volkswagen","Taigun","Mid-Size SUVs","Petrol",11.70,19.74,"Mainstream","Active","114–148 bhp","6MT / 6AT / 7DSG","5","19.87 kmpl","Volkswagen_Taigun"],
+      ["Volkswagen","Tiguan R-Line","Full-Size SUVs","Petrol",49.00,49.00,"Luxury","Limited CBU","201 bhp","7DSG","5","12.58 kmpl","Volkswagen_Tiguan"],
+      ["Volkswagen","Tayron","Full-Size SUVs","Petrol",null,null,"Luxury","New 2026","201 bhp","7DSG","7","Not verified","Volkswagen_Tayron"],
+      ["Volkswagen","Golf GTI","Sports Cars","Petrol",53.00,53.00,"Supercar","Limited CBU","261 bhp","7DSG","5","Not verified","Volkswagen_Golf"],
+
+      // 12. MG MOTOR (9)
+      ["MG Motor","Comet EV","Electric Vehicles","Electric",8.28,10.73,"EV","Active","41 bhp","Single-Speed","4","230 km","Wuling_Air_EV"],
+      ["MG Motor","Astor","Mid-Size SUVs","Petrol",9.99,18.35,"Mainstream","Active","108–138 bhp","5MT / CVT / 6AT","5","15.4 kmpl","MG_ZS_(2017)"],
+      ["MG Motor","Hector","Mid-Size SUVs","Petrol / Diesel",13.99,22.57,"Mainstream","Active","141–168 bhp","6MT / CVT","5","15.58 kmpl","Baojun_530"],
+      ["MG Motor","Hector Plus","Full-Size SUVs","Petrol / Diesel",17.30,23.41,"Mainstream","Active","141–168 bhp","6MT / CVT","6 / 7","15.58 kmpl","Baojun_530"],
+      ["MG Motor","Windsor EV","Electric Vehicles","Electric",14.85,20.18,"EV","Active","134 bhp","Single-Speed","5","332–449 km","Baojun_Yunduo"],
+      ["MG Motor","ZS EV","Electric Vehicles","Electric",18.97,21.85,"EV","Active","174 bhp","Single-Speed","5","461 km","MG_ZS_EV"],
+      ["MG Motor","Majestor","Full-Size SUVs","Diesel",null,null,"Mainstream","New 2026","213 bhp","8AT","7","Not verified","Maxus_D90"],
+      ["MG Motor","M9","Electric Vehicles","Electric",84.04,89.27,"Luxury","New 2026","241 bhp","Single-Speed","7","430 km","Maxus_Mifa_9"],
+      ["MG Motor","Cyberster","Convertibles","Electric",82.50,91.94,"Supercar","New 2026","503 bhp","Single-Speed","2","510 km","MG_Cyberster"],
+
+      // 13. CITROEN (5)
+      ["Citroen","C3","Hatchbacks","Petrol",6.16,10.15,"Mainstream","Active","80–108 bhp","5MT / 6MT / 6AT","5","19.3 kmpl","Citroën_C3_(CC21)"],
+      ["Citroen","C3 Aircross","Mid-Size SUVs","Petrol",8.49,14.55,"Mainstream","Active","80–108 bhp","5MT / 6MT / 6AT","5 / 7","18.5 kmpl","Citroën_C3_Aircross_(CC24)"],
+      ["Citroen","Basalt","Mid-Size SUVs","Petrol",7.99,13.83,"Mainstream","Active","80–108 bhp","5MT / 6MT / 6AT","5","19.5 kmpl","Citroën_Basalt"],
+      ["Citroen","e-C3","Electric Vehicles","Electric",12.76,13.56,"EV","Active","56 bhp","Single-Speed","5","320 km","Citroën_C3_(CC21)"],
+      ["Citroen","C5 Aircross","Mid-Size SUVs","Diesel",39.99,39.99,"Luxury","Active","174 bhp","8AT","5","17.5 kmpl","Citroën_C5_Aircross"],
+
+      // 14. JEEP (4)
+      ["Jeep","Compass","Mid-Size SUVs","Diesel",18.99,32.41,"Mainstream","Active","168 bhp","6MT / 9AT","5","17.1 kmpl","Jeep_Compass"],
+      ["Jeep","Meridian","Full-Size SUVs","Diesel",24.99,38.79,"Mainstream","Active","168 bhp","6MT / 9AT","5 / 7","16.2 kmpl","Jeep_Commander_(2021)"],
+      ["Jeep","Wrangler","SUVs","Petrol",67.65,71.65,"Luxury","Active","268 bhp","8AT","5","11.4 kmpl","Jeep_Wrangler"],
+      ["Jeep","Grand Cherokee","Luxury SUVs","Petrol",67.50,67.50,"Luxury","Active","268 bhp","8AT","5","7.2 kmpl","Jeep_Grand_Cherokee"],
+
+      // 15. ISUZU (3)
+      ["Isuzu","D-Max","Pickup Trucks","Diesel",10.55,12.50,"Mainstream","Active","78 bhp","5MT","5","14.0 kmpl","Isuzu_D-Max"],
+      ["Isuzu","V-Cross","Pickup Trucks","Diesel",21.20,30.96,"Mainstream","Active","161 bhp","6MT / 6AT","5","12.4 kmpl","Isuzu_D-Max"],
+      ["Isuzu","MU-X","Full-Size SUVs","Diesel",37.90,40.90,"Mainstream","Active","161 bhp","6AT","7","13.0 kmpl","Isuzu_MU-X"],
+
+      // 16. FORCE MOTORS (2)
+      ["Force Motors","Gurkha","SUVs","Diesel",16.75,18.00,"Mainstream","Active","138 bhp","5MT","4 / 7","12.0 kmpl","Force_Gurkha"],
+      ["Force Motors","Urbania","Vans & People Movers","Diesel",30.51,37.21,"Mainstream","Active","115 bhp","5MT","10–17","11.0 kmpl","Force_Urbania"],
+
+      // 17. BYD (4)
+      ["BYD","Atto 3","Electric Vehicles","Electric",26.29,36.22,"EV","Active","201 bhp","Single-Speed","5","468–521 km","BYD_Atto_3"],
+      ["BYD","eMax 7","Electric Vehicles","Electric",26.90,29.90,"EV","Active","161–201 bhp","Single-Speed","6 / 7","420–530 km","BYD_M6_(2024)"],
+      ["BYD","Seal","Electric Vehicles","Electric",41.00,53.15,"EV","Active","201–523 bhp","Single-Speed","5","510–650 km","BYD_Seal"],
+      ["BYD","Sealion 7","Electric Vehicles","Electric",44.18,58.85,"EV","New 2026","308–523 bhp","Single-Speed","5","542–567 km","BYD_Sea_Lion_07"],
+
+      // 18. VINFAST (4)
+      ["VinFast","VF 6","Electric Vehicles","Electric",19.18,21.16,"EV","New 2026","174–201 bhp","Single-Speed","5","468 km","VinFast_VF_6"],
+      ["VinFast","VF 7","Electric Vehicles","Electric",24.20,29.72,"EV","New 2026","201–349 bhp","Single-Speed","5","450+ km","VinFast_VF_7"],
+      ["VinFast","VF 8","Electric Vehicles","Electric",null,null,"EV","New 2026","349–402 bhp","Single-Speed","5","471 km","VinFast_VF_8"],
+      ["VinFast","VF 9","Electric Vehicles","Electric",null,null,"EV","New 2026","402 bhp","Single-Speed","6 / 7","594 km","VinFast_VF_9"],
+
+      // 19. TESLA (1)
+      ["Tesla","Model Y","Electric Vehicles","Electric",53.37,65.23,"EV","New 2026","295–450 bhp","Single-Speed","5","500–622 km","Tesla_Model_Y"],
+
+      // 20. DENZA (2)
+      ["Denza","D9","Electric Vehicles","Electric",94.57,94.57,"Luxury","New 2026","308–369 bhp","Single-Speed","7","600 km (CLTC)","Denza_D9"],
+      ["Denza","Z9 GT","Electric Vehicles","Electric",null,null,"Luxury","New 2026","952 bhp","Single-Speed","5","630 km (CLTC)","Denza_Z9"],
+
+      // 21. MERCEDES-BENZ (16)
+      ["Mercedes-Benz","A-Class Limousine","Luxury Sedans","Petrol / Diesel",46.05,48.55,"Luxury","Active","161 bhp","7DCT / 8DCT","5","17.5 kmpl","Mercedes-Benz_A-Class"],
+      ["Mercedes-Benz","C-Class","Luxury Sedans","Petrol / Diesel",61.85,69.00,"Luxury","Active","197–261 bhp","9G-Tronic","5","20.0 kmpl","Mercedes-Benz_C-Class"],
+      ["Mercedes-Benz","E-Class","Luxury Sedans","Petrol / Diesel",78.50,92.50,"Luxury","Active","194–375 bhp","9G-Tronic","5","15.0 kmpl","Mercedes-Benz_E-Class"],
+      ["Mercedes-Benz","S-Class","Luxury Sedans","Petrol / Diesel",177.00,186.00,"Luxury","Active","326–362 bhp","9G-Tronic","5","12.8 kmpl","Mercedes-Benz_S-Class"],
+      ["Mercedes-Benz","GLA","Luxury SUVs","Petrol / Diesel",51.75,58.15,"Luxury","Active","161–188 bhp","7DCT / 8DCT","5","18.9 kmpl","Mercedes-Benz_GLA"],
+      ["Mercedes-Benz","GLC","Luxury SUVs","Petrol / Diesel",75.90,76.90,"Luxury","Active","194–255 bhp","9G-Tronic","5","19.4 kmpl","Mercedes-Benz_GLC"],
+      ["Mercedes-Benz","GLE","Luxury SUVs","Petrol / Diesel",97.85,115.00,"Luxury","Active","265–375 bhp","9G-Tronic","5","14.0 kmpl","Mercedes-Benz_GLE"],
+      ["Mercedes-Benz","GLS","Luxury SUVs","Petrol / Diesel",134.00,139.00,"Luxury","Active","362–375 bhp","9G-Tronic","7","12.0 kmpl","Mercedes-Benz_GLS"],
+      ["Mercedes-Benz","G-Class","Luxury SUVs","Diesel / Electric / Petrol",255.00,400.00,"Luxury","Active","326–579 bhp","9G-Tronic / EV","5","Not verified","Mercedes-Benz_G-Class"],
+      ["Mercedes-Benz","V-Class","MUVs & MPVs","Diesel",null,null,"Luxury","Limited CBU","237 bhp","9G-Tronic","6 / 7","Not verified","Mercedes-Benz_Vito"],
+      ["Mercedes-Benz","CLA Electric","Electric Vehicles","Electric",null,null,"Luxury","New 2026","268–349 bhp","2-Speed EV","5","750 km (WLTP)","Mercedes-Benz_CLA"],
+      ["Mercedes-Benz","EQS","Electric Vehicles","Electric",162.00,162.00,"Luxury","Active","516 bhp","Single-Speed","5","857 km","Mercedes-Benz_EQS"],
+      ["Mercedes-Benz","EQS SUV","Electric Vehicles","Electric",141.00,141.00,"Luxury","Active","536 bhp","Single-Speed","7","809 km","Mercedes-Benz_EQS_SUV"],
+      ["Mercedes-Benz","CLE Cabriolet","Convertibles","Petrol",110.00,110.00,"Luxury","Active","255 bhp","9G-Tronic","4","Not verified","Mercedes-Benz_CLE"],
+      ["Mercedes-Benz","Mercedes-AMG models","Sports Cars","Petrol / Hybrid",94.00,360.00,"Supercar","Active","416–805 bhp","9-Spd MCT","2 / 4 / 5","Not verified","Mercedes-AMG_GT"],
+      ["Mercedes-Benz","Mercedes-Maybach models","Luxury Sedans","Petrol / Electric",272.00,380.00,"Luxury","Active","503–649 bhp","9G-Tronic / EV","4 / 5","Not verified","Mercedes-Maybach_S-Class"],
+
+      // 22. BMW (21)
+      ["BMW","2 Series Gran Coupe","Luxury Sedans","Petrol / Diesel",44.40,47.00,"Luxury","Active","174–188 bhp","7DCT / 8AT","5","18.6 kmpl","BMW_2_Series_Gran_Coupé"],
+      ["BMW","3 Series","Luxury Sedans","Petrol",74.90,74.90,"Luxury","Active","369 bhp","8AT","5","13.0 kmpl","BMW_3_Series"],
+      ["BMW","3 Series Long Wheelbase","Luxury Sedans","Petrol / Diesel",60.60,62.60,"Luxury","Active","188–255 bhp","8AT","5","19.6 kmpl","BMW_3_Series_(G20)"],
+      ["BMW","5 Series","Luxury Sedans","Petrol",72.90,72.90,"Luxury","Active","255 bhp","8AT","5","15.7 kmpl","BMW_5_Series"],
+      ["BMW","7 Series","Luxury Sedans","Petrol / Diesel",184.00,187.00,"Luxury","Active","286–375 bhp","8AT","5","16.5 kmpl","BMW_7_Series"],
+      ["BMW","X1","Luxury SUVs","Petrol / Diesel",49.90,52.90,"Luxury","Active","134–148 bhp","7DCT","5","20.3 kmpl","BMW_X1"],
+      ["BMW","X3","Luxury SUVs","Petrol / Diesel",75.80,77.80,"Luxury","Active","194–197 bhp","8AT","5","17.8 kmpl","BMW_X3"],
+      ["BMW","X5","Luxury SUVs","Petrol / Diesel",97.00,111.00,"Luxury","Active","282–375 bhp","8AT","5","12.0 kmpl","BMW_X5"],
+      ["BMW","X6","Luxury SUVs","Petrol",null,null,"Luxury","Limited CBU","375 bhp","8AT","5","Not verified","BMW_X6"],
+      ["BMW","X7","Luxury SUVs","Petrol / Diesel",130.00,134.00,"Luxury","Active","335–375 bhp","8AT","6 / 7","14.3 kmpl","BMW_X7"],
+      ["BMW","Z4","Convertibles","Petrol",90.90,96.90,"Supercar","Active","335 bhp","6MT / 8AT","2","12.0 kmpl","BMW_Z4_(G29)"],
+      ["BMW","iX1","Electric Vehicles","Electric",49.00,66.90,"EV","Active","201–308 bhp","Single-Speed","5","440–531 km","BMW_X1_(U11)"],
+      ["BMW","i4","Electric Vehicles","Electric",72.50,77.50,"EV","Active","335 bhp","Single-Speed","5","590 km","BMW_i4"],
+      ["BMW","i5","Electric Vehicles","Electric",119.50,119.50,"EV","Active","593 bhp","Single-Speed","5","516 km","BMW_i5"],
+      ["BMW","i7","Electric Vehicles","Electric",205.00,278.00,"Luxury","Active","449–650 bhp","Single-Speed","5","590–625 km","BMW_7_Series_(G70)"],
+      ["BMW","iX","Electric Vehicles","Electric",139.50,139.50,"EV","Active","516 bhp","Single-Speed","5","635 km","BMW_iX"],
+      ["BMW","M2","Sports Cars","Petrol",103.00,103.00,"Supercar","Active","473 bhp","6MT / 8AT","4","10.1 kmpl","BMW_M2"],
+      ["BMW","M4","Sports Cars","Petrol",153.00,189.00,"Supercar","Active","523–543 bhp","8AT","4","9.7 kmpl","BMW_M4"],
+      ["BMW","M5","Sports Cars","Hybrid",199.00,199.00,"Supercar","Active","717 bhp","8AT","5","Not verified","BMW_M5"],
+      ["BMW","XM","Luxury SUVs","Hybrid",260.00,260.00,"Supercar","Active","644 bhp","8AT","5","61.9 kmpl (WLTP)","BMW_XM"],
+      ["BMW","M8","Coupes","Petrol",244.00,244.00,"Supercar","Active","617 bhp","8AT","4","8.7 kmpl","BMW_M8"],
+
+      // 23. AUDI (11)
+      ["Audi","A4","Luxury Sedans","Petrol",46.99,55.84,"Luxury","Active","201 bhp","7DCT","5","17.4 kmpl","Audi_A4"],
+      ["Audi","A6","Luxury Sedans","Petrol",64.41,70.79,"Luxury","Active","241 bhp","7DCT","5","14.1 kmpl","Audi_A6"],
+      ["Audi","A8 L","Luxury Sedans","Petrol",134.00,163.00,"Luxury","Active","335 bhp","8AT","4 / 5","11.7 kmpl","Audi_A8"],
+      ["Audi","Q3","Luxury SUVs","Petrol",44.89,55.64,"Luxury","Active","188 bhp","7DCT","5","14.9 kmpl","Audi_Q3"],
+      ["Audi","Q3 Sportback","Luxury SUVs","Petrol",55.99,56.55,"Luxury","Active","188 bhp","7DCT","5","14.9 kmpl","Audi_Q3"],
+      ["Audi","Q5","Luxury SUVs","Petrol",65.51,72.30,"Luxury","Active","261 bhp","7DCT","5","13.4 kmpl","Audi_Q5"],
+      ["Audi","Q7","Luxury SUVs","Petrol",88.66,97.81,"Luxury","Active","335 bhp","8AT","7","11.2 kmpl","Audi_Q7"],
+      ["Audi","Q8","Luxury SUVs","Petrol",117.00,117.00,"Luxury","Active","335 bhp","8AT","5","10.0 kmpl","Audi_Q8"],
+      ["Audi","Q8 e-tron","Electric Vehicles","Electric",115.00,132.00,"EV","Active","402 bhp","Single-Speed","5","582–600 km","Audi_Q8_e-tron"],
+      ["Audi","e-tron GT","Electric Vehicles","Electric",172.00,195.00,"Supercar","Active","523–637 bhp","2-Speed EV","5","481–500 km","Audi_e-tron_GT"],
+      ["Audi","RS Q8","Luxury SUVs","Petrol",249.00,249.00,"Supercar","Active","631 bhp","8AT","5","8.2 kmpl","Audi_Q8"],
+
+      // 24. VOLVO (6)
+      ["Volvo","EX30","Electric Vehicles","Electric",null,null,"EV","New 2026","268 bhp","Single-Speed","5","476 km","Volvo_EX30"],
+      ["Volvo","XC40","Luxury SUVs","Petrol",46.40,46.40,"Luxury","Active","194 bhp","8AT","5","14.4 kmpl","Volvo_XC40"],
+      ["Volvo","XC60","Luxury SUVs","Petrol",69.90,69.90,"Luxury","Active","247 bhp","8AT","5","12.4 kmpl","Volvo_XC60"],
+      ["Volvo","XC90","Luxury SUVs","Petrol",101.00,103.00,"Luxury","Active","296 bhp","8AT","7","12.3 kmpl","Volvo_XC90"],
+      ["Volvo","EC40","Electric Vehicles","Electric",62.95,62.95,"EV","Active","402 bhp","Single-Speed","5","530 km","Volvo_C40"],
+      ["Volvo","EX40","Electric Vehicles","Electric",54.95,57.90,"EV","Active","235–402 bhp","Single-Speed","5","475–592 km","Volvo_XC40"],
+
+      // 25. LEXUS (6)
+      ["Lexus","ES","Hybrid Vehicles","Hybrid",64.00,69.70,"Luxury","Active","215 bhp","e-CVT","5","22.5 kmpl","Lexus_ES"],
+      ["Lexus","NX","Hybrid Vehicles","Hybrid",67.35,74.20,"Luxury","Active","240 bhp","e-CVT","5","18.0 kmpl","Lexus_NX"],
+      ["Lexus","RX","Hybrid Vehicles","Hybrid",95.80,118.00,"Luxury","Active","246–366 bhp","e-CVT / 6AT","5","15.0 kmpl","Lexus_RX"],
+      ["Lexus","LM","MUVs & MPVs","Hybrid",210.00,262.00,"Luxury","Active","247 bhp","e-CVT","4 / 7","15.0 kmpl","Lexus_LM"],
+      ["Lexus","LX","Luxury SUVs","Diesel",282.00,300.00,"Luxury","Active","304 bhp","10AT","5","10.0 kmpl","Lexus_LX"],
+      ["Lexus","LS","Luxury Sedans","Hybrid",196.00,227.00,"Luxury","Limited CBU","354 bhp","Multi-Stage","5","15.4 kmpl","Lexus_LS"],
+
+      // 26. LAND ROVER / RANGE ROVER (8)
+      ["Land Rover","Defender","SUVs","Petrol / Diesel",104.00,279.00,"Luxury","Active","296–626 bhp","8AT","5 / 7 / 8","11.0 kmpl","Land_Rover_Defender_(L663)"],
+      ["Land Rover","Discovery Sport","Luxury SUVs","Petrol / Diesel",67.90,67.90,"Luxury","Active","201–246 bhp","9AT","7","13.1 kmpl","Land_Rover_Discovery_Sport"],
+      ["Land Rover","Discovery","Luxury SUVs","Petrol / Diesel",97.00,143.00,"Luxury","Active","296–355 bhp","8AT","7","12.0 kmpl","Land_Rover_Discovery"],
+      ["Land Rover","Range Rover Evoque","Luxury SUVs","Petrol / Diesel",67.90,67.90,"Luxury","Active","201–246 bhp","9AT","5","13.0 kmpl","Range_Rover_Evoque"],
+      ["Land Rover","Range Rover Velar","Luxury SUVs","Petrol / Diesel",87.90,87.90,"Luxury","Active","201–246 bhp","8AT","5","15.8 kmpl","Range_Rover_Velar"],
+      ["Land Rover","Range Rover Sport","Luxury SUVs","Petrol / Diesel",145.00,295.00,"Luxury","Active","345–626 bhp","8AT","5","12.0 kmpl","Range_Rover_Sport"],
+      ["Land Rover","Range Rover","Luxury SUVs","Petrol / Diesel",236.00,320.00,"Luxury","Active","345–394 bhp","8AT","5 / 7","13.1 kmpl","Range_Rover"],
+      ["Land Rover","Range Rover SV","Luxury SUVs","Petrol",425.00,498.00,"Luxury","Active","606 bhp","8AT","4 / 5","8.5 kmpl","Range_Rover_(L460)"],
+
+      // 27. MINI (5)
+      ["MINI","Cooper","Premium Hatchbacks","Petrol",null,null,"Luxury","Active","154 bhp","7DCT","4","17.0 kmpl","Mini_Hatch"],
+      ["MINI","Cooper S","Premium Hatchbacks","Petrol",44.90,55.00,"Luxury","Active","201 bhp","7DCT","4","16.0 kmpl","Mini_Hatch"],
+      ["MINI","Countryman","Electric Vehicles","Electric",54.90,56.40,"EV","Active","201 bhp","Single-Speed","5","462 km","Mini_Countryman"],
+      ["MINI","Convertible","Convertibles","Petrol",58.50,58.50,"Luxury","Limited CBU","201 bhp","7DCT","4","16.0 kmpl","Mini_Hatch"],
+      ["MINI","John Cooper Works models","Sports Cars","Petrol / Electric",null,null,"Supercar","Limited CBU","228–255 bhp","7DCT / EV","4 / 5","Not verified","John_Cooper_Works"],
+
+      // 28. PORSCHE (8)
+      ["Porsche","Macan","Luxury SUVs","Petrol",96.05,153.00,"Luxury","Active","261–434 bhp","7PDK","5","11.2 kmpl","Porsche_Macan"],
+      ["Porsche","Macan Electric","Electric Vehicles","Electric",122.00,169.00,"EV","Active","355–630 bhp","Single-Speed","5","591–641 km","Porsche_Macan"],
+      ["Porsche","Cayenne","Luxury SUVs","Petrol",142.00,200.00,"Luxury","Active","348–468 bhp","8AT","5","10.0 kmpl","Porsche_Cayenne"],
+      ["Porsche","Cayenne Coupe","Luxury SUVs","Petrol",148.00,205.00,"Luxury","Active","348–468 bhp","8AT","4 / 5","10.0 kmpl","Porsche_Cayenne"],
+      ["Porsche","Cayenne Electric","Electric Vehicles","Electric",null,null,"EV","New 2026","Not verified","Single-Speed","5","600+ km (est.)","Porsche_Cayenne"],
+      ["Porsche","Taycan","Electric Vehicles","Electric",189.00,253.00,"Supercar","Active","402–938 bhp","2-Speed EV","4 / 5","580–678 km","Porsche_Taycan"],
+      ["Porsche","Panamera","Luxury Sedans","Petrol",170.00,234.00,"Luxury","Active","348–493 bhp","8PDK","4","10.5 kmpl","Porsche_Panamera"],
+      ["Porsche","911","Sports Cars","Petrol / Hybrid",199.00,380.00,"Supercar","Active","388–532 bhp","8PDK","2 / 4","9.5 kmpl","Porsche_911"],
+
+      // 29. LAMBORGHINI (3)
+      ["Lamborghini","Urus SE","Luxury SUVs","Hybrid",457.00,457.00,"Supercar","Active","789 bhp","8AT","5","Not verified","Lamborghini_Urus"],
+      ["Lamborghini","Revuelto","Supercars & Hypercars","Hybrid",870.00,889.00,"Supercar","Active","1001 bhp","8DCT","2","Not verified","Lamborghini_Revuelto"],
+      ["Lamborghini","Temerario","Supercars & Hypercars","Hybrid",600.00,650.00,"Supercar","New 2026","907 bhp","8DCT","2","Not verified","Lamborghini_Temerario"],
+
+      // 30. FERRARI (6)
+      ["Ferrari","Amalfi","Coupes","Petrol",null,null,"Supercar","New 2026","631 bhp","8DCT","2+2","Not verified","Ferrari_Roma"],
+      ["Ferrari","296 GTB","Supercars & Hypercars","Hybrid",540.00,540.00,"Supercar","Active","819 bhp","8DCT","2","Not verified","Ferrari_296_GTB"],
+      ["Ferrari","296 GTS","Convertibles","Hybrid",624.00,624.00,"Supercar","Active","819 bhp","8DCT","2","Not verified","Ferrari_296_GTB"],
+      ["Ferrari","12Cilindri","Supercars & Hypercars","Petrol",850.00,915.00,"Supercar","New 2026","819 bhp","8DCT","2","Not verified","Ferrari_12Cilindri"],
+      ["Ferrari","Purosangue","Luxury SUVs","Petrol",993.00,1050.00,"Supercar","Active","715 bhp","8DCT","4","Not verified","Ferrari_Purosangue"],
+      ["Ferrari","849 Testarossa","Supercars & Hypercars","Hybrid",1037.00,1150.00,"Supercar","New 2026","1000+ bhp","8DCT","2","Not verified","Ferrari_Testarossa"],
+
+      // 31. MASERATI (5)
+      ["Maserati","Grecale","Luxury SUVs","Petrol",131.00,205.00,"Luxury","Active","296–523 bhp","8AT","5","11.0 kmpl","Maserati_Grecale"],
+      ["Maserati","Grecale Folgore","Electric Vehicles","Electric",189.00,189.00,"EV","Active","550 bhp","Single-Speed","5","500 km","Maserati_Grecale"],
+      ["Maserati","GranTurismo","Coupes","Petrol / Electric",272.00,290.00,"Supercar","Active","483–751 bhp","8AT / EV","4","Not verified","Maserati_GranTurismo"],
+      ["Maserati","GranCabrio","Convertibles","Petrol / Electric",null,null,"Supercar","Active","542–751 bhp","8AT / EV","4","Not verified","Maserati_GranTurismo"],
+      ["Maserati","MCPura","Supercars & Hypercars","Petrol",null,null,"Supercar","New 2026","621 bhp","8DCT","2","Not verified","Maserati_MC20"],
+
+      // 32. ROLLS-ROYCE (4)
+      ["Rolls-Royce","Ghost","Luxury Sedans","Petrol",895.00,1052.00,"Luxury","Active","563–592 bhp","8AT","5","6.3 kmpl","Rolls-Royce_Ghost"],
+      ["Rolls-Royce","Phantom","Luxury Sedans","Petrol",950.00,1150.00,"Luxury","Active","563 bhp","8AT","4 / 5","9.8 kmpl","Rolls-Royce_Phantom_VIII"],
+      ["Rolls-Royce","Cullinan","Luxury SUVs","Petrol",1050.00,1225.00,"Luxury","Active","563–592 bhp","8AT","4 / 5","6.6 kmpl","Rolls-Royce_Cullinan"],
+      ["Rolls-Royce","Spectre","Electric Vehicles","Electric",750.00,750.00,"Luxury","Active","577 bhp","Single-Speed","4","530 km","Rolls-Royce_Spectre"],
+
+      // 33. BENTLEY (4)
+      ["Bentley","Bentayga","Luxury SUVs","Petrol",500.00,675.00,"Luxury","Active","542 bhp","8AT","4 / 5","8.6 kmpl","Bentley_Bentayga"],
+      ["Bentley","Continental GT","Coupes","Hybrid",523.00,680.00,"Supercar","Active","771 bhp","8DCT","4","Not verified","Bentley_Continental_GT"],
+      ["Bentley","Continental GTC","Convertibles","Hybrid",null,null,"Supercar","Active","771 bhp","8DCT","4","Not verified","Bentley_Continental_GT"],
+      ["Bentley","Flying Spur","Luxury Sedans","Hybrid",525.00,760.00,"Luxury","Active","771 bhp","8DCT","4 / 5","Not verified","Bentley_Flying_Spur_(2019)"],
+
+      // 34. ASTON MARTIN (4)
+      ["Aston Martin","Vantage","Sports Cars","Petrol",315.00,340.00,"Supercar","Active","656 bhp","8AT","2","8.5 kmpl","Aston_Martin_Vantage_(2018)"],
+      ["Aston Martin","DB12","Coupes","Petrol",410.00,435.00,"Supercar","Active","671 bhp","8AT","2+2","8.2 kmpl","Aston_Martin_DB12"],
+      ["Aston Martin","DBX","Luxury SUVs","Petrol",415.00,463.00,"Supercar","Active","697 bhp","9AT","5","7.0 kmpl","Aston_Martin_DBX"],
+      ["Aston Martin","Vanquish","Supercars & Hypercars","Petrol",640.00,640.00,"Supercar","Active","824 bhp","8AT","2","Not verified","Aston_Martin_Vanquish"],
+
+      // 35. MCLAREN (2)
+      ["McLaren","GT","Coupes","Petrol",352.00,372.00,"Supercar","Active","612–626 bhp","7DCT","2","8.2 kmpl","McLaren_GT"],
+      ["McLaren","750S","Supercars & Hypercars","Petrol",559.00,591.00,"Supercar","Active","740 bhp","7DCT","2","8.0 kmpl","McLaren_750S"],
+
+      // 36. LOTUS (3)
+      ["Lotus","Emira","Sports Cars","Petrol",322.00,322.00,"Supercar","Limited CBU","360–400 bhp","6MT / 8DCT","2","Not verified","Lotus_Emira"],
+      ["Lotus","Eletre","Electric Vehicles","Electric",255.00,299.00,"EV","Limited CBU","603–905 bhp","Single-Speed","4 / 5","490–600 km","Lotus_Eletre"],
+      ["Lotus","Emeya","Electric Vehicles","Electric",234.00,290.00,"EV","Limited CBU","603–905 bhp","2-Speed EV","4 / 5","485–610 km","Lotus_Emeya"]
+    ];
+
+    const PAINT_PALETTE = {
+      Mainstream: ["#2563eb", "#dc2626", "#475569", "#0284c7", "#ea580c", "#15803d"],
+      EV: ["#06b6d4", "#10b981", "#0284c7", "#0d9488", "#38bdf8"],
+      Luxury: ["#1e293b", "#78350f", "#334155", "#0f172a", "#1e3a8a"],
+      Supercar: ["#dc2626", "#f97316", "#eab308", "#e11d48", "#16a34a"]
+    };
+
+    function inferBodyStyle(category, model) {
+      const m = model.toLowerCase();
+      if (category === "Hatchbacks" || category === "Premium Hatchbacks" || m.includes("tiago") || m.includes("comet") || m.includes("e-c3") || m.includes("golf")) return "Hatchback";
+      if (category === "Compact Sedans" || category === "Executive Sedans" || category === "Luxury Sedans" || m.includes("seal") || m.includes("taycan") || m.includes("e-tron gt") || m.includes("i4") || m.includes("i5") || m.includes("i7") || m.includes("eqs") && !m.includes("suv") || m.includes("emeya") || m.includes("cla") || m.includes("camry") || m.includes("city") || m.includes("es") || m.includes("octavia") || m.includes("m5")) return "Sedan";
+      if (category === "Pickup Trucks") return "Pickup";
+      if (category === "Vans & People Movers" || category === "MUVs & MPVs" || m.includes("windsor") || m.includes("emax") || m.includes("d9") || m.includes("m9") || m.includes("clavis") || m.includes("invicto") || m.includes("hycross")) return "MPV";
+      if (category === "Convertibles") return "Convertible";
+      if (category === "Supercars & Hypercars") return "Supercar";
+      if (category === "Coupes" || category === "Sports Cars" || m.includes("spectre") || m.includes("z9")) return "Coupe";
+      if (category === "Compact SUVs" || m.includes("punch") || m.includes("nexon") || m.includes("xuv400") || m.includes("ex30") || m.includes("ex40") || m.includes("ix1") || m.includes("vf 6") || m.includes("countryman")) return "CompactSUV";
+      return "SUV";
+    }
+
+    const VEHICLES = RAW_DATA.map((r, i) => {
+      const palette = PAINT_PALETTE[r[6]] || PAINT_PALETTE.Mainstream;
+      return {
+        id: i + 1,
+        brand: r[0],
+        model: r[1],
+        category: r[2],
+        fuel: r[3],
+        minL: r[4],
+        maxL: r[5],
+        tier: r[6],
+        status: r[7],
+        power: r[8],
+        trans: r[9],
+        seats: r[10],
+        efficiency: r[11],
+        wiki: r[12],
+        bodyStyle: inferBodyStyle(r[2], r[1]),
+        paint: palette[i % palette.length]
+      };
+    });
+
+    // =========================================================================
+    // 3. STUDIO-LIT SVG SILHOUETTE ENGINE
+    // =========================================================================
+    const SVG_SHAPES = {
+      Hatchback: { b: "M44 106 L52 78 Q62 56 96 54 L168 54 Q204 54 222 76 L262 84 Q276 88 276 104 L276 112 L42 112 Z", g: "M64 78 L78 60 L158 60 L198 78 Z", w1: 86, w2: 226 },
+      Sedan: { b: "M30 106 L38 84 Q56 80 78 76 L110 56 Q135 50 184 54 L218 76 L268 84 Q282 88 282 104 L282 112 L30 112 Z", g: "M88 76 L116 58 L178 58 L208 76 Z", w1: 82, w2: 234 },
+      CompactSUV: { b: "M40 104 L46 72 Q58 50 92 48 L178 48 Q206 50 220 72 L264 78 Q276 82 276 102 L276 110 L40 110 Z", g: "M60 72 L72 54 L172 54 L208 72 Z", w1: 86, w2: 226 },
+      SUV: { b: "M26 104 L32 64 Q42 44 78 42 L196 42 Q224 44 238 68 L280 74 Q292 78 292 102 L292 110 L26 110 Z", g: "M48 66 L58 48 L190 48 L226 66 Z", w1: 80, w2: 242 },
+      MPV: { b: "M26 106 L30 62 Q38 42 74 42 L202 42 Q232 46 250 72 L282 82 Q290 86 290 104 L290 112 L26 112 Z", g: "M44 68 L52 48 L196 48 L236 70 Z", w1: 78, w2: 242 },
+      Pickup: { b: "M22 104 L24 72 L116 72 L124 46 L194 46 Q216 48 228 70 L276 76 Q288 80 288 102 L288 110 L22 110 Z", g: "M130 70 L136 52 L190 52 L216 70 Z", w1: 74, w2: 238 },
+      Coupe: { b: "M28 108 L40 84 Q72 60 124 56 L176 56 Q208 58 230 78 L276 86 Q288 90 288 106 L288 112 L28 112 Z", g: "M82 78 Q112 60 148 60 L182 62 L216 78 Z", w1: 84, w2: 236 },
+      Convertible: { b: "M28 108 L38 84 L182 82 L206 60 L214 60 L204 82 L276 86 Q288 90 288 106 L288 112 L28 112 Z", g: "M186 80 L206 62 L212 62 L198 80 Z", w1: 84, w2: 236 },
+      Supercar: { b: "M22 108 L36 86 Q76 62 128 58 L178 58 Q210 62 238 80 L284 88 Q294 92 294 106 L294 112 L22 112 Z", g: "M88 80 Q120 62 158 62 L190 64 L224 80 Z", w1: 82, w2: 240 }
+    };
+
+    function renderStudioSVG(car) {
+      const s = SVG_SHAPES[car.bodyStyle] || SVG_SHAPES.SUV;
+      const accent = car.tier === "EV" ? "#10b981" : car.tier === "Luxury" ? "#d4af37" : car.tier === "Supercar" ? "#ef4444" : "#38bdf8";
+      return `
+        <svg viewBox="0 0 320 150" class="h-full w-full" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <radialGradient id="glow-${car.id}" cx="50%" cy="40%" r="55%">
+              <stop offset="0%" stop-color="${accent}" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#090e1a" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="paint-${car.id}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="${car.paint}" />
+              <stop offset="100%" stop-color="#0f172a" />
+            </linearGradient>
+          </defs>
+          <rect width="320" height="150" fill="url(#glow-${car.id})" />
+          <ellipse cx="160" cy="122" rx="125" ry="9" fill="#000" opacity="0.6" />
+          <path d="${s.b}" fill="url(#paint-${car.id})" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+          <path d="${s.g}" fill="#0f172a" opacity="0.88" stroke="rgba(255,255,255,0.2)" stroke-width="0.9" />
+          <circle cx="${s.w1}" cy="112" r="17" fill="#090d16" stroke="#475569" stroke-width="3" />
+          <circle cx="${s.w1}" cy="112" r="7" fill="#94a3b8" />
+          <circle cx="${s.w2}" cy="112" r="17" fill="#090d16" stroke="#475569" stroke-width="3" />
+          <circle cx="${s.w2}" cy="112" r="7" fill="#94a3b8" />
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. REAL CAR PHOTOGRAPHY ENGINE (WIKIPEDIA + WIKIMEDIA + CACHE + QUEUE)
+    // =========================================================================
+    const CACHE_KEY = "india_cars_photo_cache_v3";
+    const CUSTOM_KEY = "india_cars_custom_photos_v3";
+    let photoCache = {};
+    let customPhotos = {};
+    try {
+      photoCache = JSON.parse(localStorage.getItem(CACHE_KEY) || "{}");
+      customPhotos = JSON.parse(localStorage.getItem(CUSTOM_KEY) || "{}");
+    } catch (e) {}
+
+    function saveCache() { try { localStorage.setItem(CACHE_KEY, JSON.stringify(photoCache)); } catch (e) {} }
+    function saveCustom() { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(customPhotos)); } catch (e) {} }
+
+    function isGoodPhoto(url) {
+      if (!url || typeof url !== "string") return false;
+      const u = url.toLowerCase();
+      return !(u.endsWith(".svg") || u.includes(".svg/") || u.includes("logo") || u.includes("emblem") || u.includes("wordmark") || u.includes("icon"));
+    }
+
+    function getPhoto(carId) {
+      if (customPhotos[carId]) return { url: customPhotos[carId], label: "Custom Photo" };
+      if (photoCache[carId] && photoCache[carId] !== "NONE") return { url: photoCache[carId], label: "Live Photo" };
+      return null;
+    }
+
+    function updatePhotoCounter() {
+      let n = 0;
+      for (const c of VEHICLES) if (getPhoto(c.id)) n++;
+      document.getElementById("photoLoadedCount").textContent = n;
+      document.getElementById("photoTotalCount").textContent = VEHICLES.length;
+    }
+
+    const photoQueue = [];
+    const queuedSet = new Set();
+    let activeReq = 0;
+    const MAX_REQ = 6;
+
+    function enqueuePhoto(car) {
+      if (getPhoto(car.id) || photoCache[car.id] === "NONE" || queuedSet.has(car.id)) return;
+      queuedSet.add(car.id);
+      photoQueue.push(car);
+      drainQueue();
+    }
+
+    function drainQueue() {
+      while (activeReq < MAX_REQ && photoQueue.length > 0) {
+        const car = photoQueue.shift();
+        activeReq++;
+        fetchPhotoForCar(car).finally(() => {
+          activeReq--;
+          drainQueue();
+        });
+      }
+    }
+
+    async function fetchPhotoForCar(car) {
+      let url = null;
+      // 1. Wikipedia REST Summary API
+      try {
+        const r1 = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(car.wiki)}`);
+        if (r1.ok) {
+          const d1 = await r1.json();
+          const cand = (d1.thumbnail && d1.thumbnail.source) || (d1.originalimage && d1.originalimage.source);
+          if (isGoodPhoto(cand)) url = cand;
+        }
+      } catch (e) {}
+
+      // 2. Fallback: Wikimedia Search API
+      if (!url) {
+        try {
+          const q = encodeURIComponent(`${car.brand} ${car.model} car`);
+          const r2 = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=640&format=json&origin=*`);
+          if (r2.ok) {
+            const d2 = await r2.json();
+            const pages = d2 && d2.query && d2.query.pages ? Object.values(d2.query.pages) : [];
+            if (pages[0] && pages[0].thumbnail && isGoodPhoto(pages[0].thumbnail.source)) {
+              url = pages[0].thumbnail.source;
+            }
+          }
+        } catch (e) {}
+      }
+
+      photoCache[car.id] = url || "NONE";
+      saveCache();
+      if (url) paintPhotoToDOM(car.id, url, "Live Photo");
+      updatePhotoCounter();
+    }
+
+    function paintPhotoToDOM(carId, url, label) {
+      document.querySelectorAll(`[data-photo-wrap="${carId}"]`).forEach(wrap => {
+        const img = wrap.querySelector("img.car-real-photo");
+        const badge = wrap.querySelector(".photo-badge");
+        if (!img) return;
+        img.onload = () => {
+          img.classList.remove("opacity-0");
+          img.classList.add("opacity-100");
+          if (badge) {
+            badge.textContent = label;
+            badge.className = "photo-badge rounded-full border border-emerald-400/40 bg-black/70 px-2 py-0.5 text-[9px] font-semibold text-emerald-300 backdrop-blur";
+          }
+        };
+        img.onerror = () => img.classList.add("opacity-0");
+        img.src = url;
+      });
+    }
+
+    let imgObserver = null;
+    function attachPhotoObserver() {
+      if (imgObserver) imgObserver.disconnect();
+      imgObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = Number(entry.target.getAttribute("data-photo-wrap"));
+            const car = VEHICLES.find(v => v.id === id);
+            if (car) enqueuePhoto(car);
+            imgObserver.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "240px 0px" });
+
+      document.querySelectorAll("[data-photo-wrap]").forEach(el => {
+        const id = Number(el.getAttribute("data-photo-wrap"));
+        if (!getPhoto(id) && photoCache[id] !== "NONE") imgObserver.observe(el);
+      });
+    }
+
+    function loadAllVisiblePhotos() {
+      const list = getFilteredVehicles();
+      let count = 0;
+      list.forEach(c => {
+        if (!getPhoto(c.id) && photoCache[c.id] !== "NONE") {
+          enqueuePhoto(c);
+          count++;
+        }
+      });
+      showToast(count > 0 ? `Fetching real photos for ${count} vehicles...` : "All visible vehicles already checked!");
+    }
+
+    // =========================================================================
+    // 5. PUNE, MAHARASHTRA ON-ROAD PRICING
+    // =========================================================================
+    function fmtPrice(lakhs) {
+      if (lakhs === null || lakhs === undefined) return "Not verified";
+      return lakhs >= 100 ? `₹${(lakhs / 100).toFixed(2)} Cr` : `₹${lakhs.toFixed(2)} L`;
+    }
+
+    function fmtRange(minL, maxL) {
+      if (minL === null) return "Not verified";
+      if (maxL === null || minL === maxL) return fmtPrice(minL);
+      return `${fmtPrice(minL)} – ${fmtPrice(maxL)}`;
+    }
+
+    function calcPune(exL, fuel) {
+      if (exL === null) return null;
+      const isEV = fuel === "Electric";
+      const isDiesel = fuel.includes("Diesel") && !fuel.includes("Petrol");
+      const rtoRate = isEV ? 0 : (isDiesel ? (exL > 20 ? 0.15 : 0.13) : (exL > 20 ? 0.13 : 0.11));
+      const rto = exL * rtoRate;
+      const reg = exL > 50 ? 0.35 : 0.18;
+      const ins = exL * (exL > 50 ? 0.038 : 0.042);
+      const tcs = exL > 10 ? exL * 0.01 : 0;
+      return { exL, rtoPct: Math.round(rtoRate * 100), rto, reg, ins, tcs, total: exL + rto + reg + ins + tcs };
+    }
+
+    function getPuneRange(car) {
+      if (car.minL === null) return "Not verified";
+      const lo = calcPune(car.minL, car.fuel).total;
+      const hi = calcPune(car.maxL || car.minL, car.fuel).total;
+      return fmtRange(lo, hi);
+    }
+
+    // =========================================================================
+    // 6. STATE, FILTERS & RENDERING
+    // =========================================================================
+    let viewMode = "section"; // "section" | "grid"
+    let compareIds = [];
+
+    const elSearch = document.getElementById("searchInput");
+    const elSearchMob = document.getElementById("searchInputMobile");
+    const elBrand = document.getElementById("brandFilter");
+    const elCategory = document.getElementById("categoryFilter");
+    const elFuel = document.getElementById("fuelFilter");
+    const elBudget = document.getElementById("budgetFilter");
+    const elTier = document.getElementById("tierFilter");
+    const elStatus = document.getElementById("statusFilter");
+    const elReset = document.getElementById("resetBtn");
+
+    // Populate dropdowns
+    const uniqueBrands = [...new Set(VEHICLES.map(v => v.brand))];
+    uniqueBrands.forEach(b => {
+      const opt = document.createElement("option");
+      opt.value = b;
+      opt.textContent = b;
+      elBrand.appendChild(opt);
+    });
+    CATEGORIES.forEach(c => {
+      const opt = document.createElement("option");
+      opt.value = c;
+      opt.textContent = c;
+      elCategory.appendChild(opt);
+    });
+
+    function getFilteredVehicles() {
+      const q = (elSearch.value || elSearchMob.value || "").trim().toLowerCase();
+      const brand = elBrand.value;
+      const cat = elCategory.value;
+      const fuel = elFuel.value;
+      const budget = elBudget.value;
+      const tier = elTier.value;
+      const status = elStatus.value;
+
+      return VEHICLES.filter(v => {
+        if (q && !`${v.brand} ${v.model} ${v.category}`.toLowerCase().includes(q)) return false;
+        if (brand !== "ALL" && v.brand !== brand) return false;
+        if (cat !== "ALL" && v.category !== cat) return false;
+        if (fuel !== "ALL" && !v.fuel.toLowerCase().includes(fuel.toLowerCase())) return false;
+        if (tier !== "ALL" && v.tier !== tier) return false;
+        if (status !== "ALL" && v.status !== status) return false;
+        if (budget !== "ALL") {
+          if (v.minL === null) return false;
+          if (budget === "UNDER10" && v.minL >= 10) return false;
+          if (budget === "10TO25" && (v.minL < 10 || v.minL > 25)) return false;
+          if (budget === "25TO60" && (v.minL < 25 || v.minL > 60)) return false;
+          if (budget === "60TO150" && (v.minL < 60 || v.minL > 150)) return false;
+          if (budget === "ABOVE150" && v.minL <= 150) return false;
+        }
+        return true;
+      });
+    }
+
+    function cardHTML(car) {
+      const resolved = getPhoto(car.id);
+      const isCmp = compareIds.includes(car.id);
+      const tierBadge = car.tier === "EV" ? "bg-emerald-500/20 text-emerald-300 border-emerald-400/40"
+        : car.tier === "Luxury" ? "bg-amber-500/20 text-amber-300 border-amber-400/40"
+        : car.tier === "Supercar" ? "bg-rose-500/20 text-rose-300 border-rose-400/40"
+        : "bg-sky-500/20 text-sky-300 border-sky-400/40";
+
+      const statusBadge = car.status === "New 2026" ? "bg-cyan-500/20 text-cyan-200 border-cyan-400/40"
+        : car.status === "Limited CBU" ? "bg-purple-500/20 text-purple-200 border-purple-400/40"
+        : "bg-slate-800/80 text-slate-300 border-slate-700";
+
+      return `
+        <article class="car-card card-${car.tier} group flex flex-col overflow-hidden rounded-2xl transition-all duration-300">
+          <!-- 16:9 Photo / Studio SVG Container (Click to open Gallery) -->
+          <div data-photo-wrap="${car.id}" onclick="openDetailModal(${car.id}, 'gallery')" class="relative aspect-video w-full cursor-pointer overflow-hidden bg-[#090e1a]" title="Click to open Photo Gallery">
+            <div class="absolute inset-0 flex items-center justify-center p-2">
+              ${renderStudioSVG(car)}
+            </div>
+            <img class="car-real-photo absolute inset-0 h-full w-full object-cover transition-all duration-500 group-hover:scale-105 ${resolved ? 'opacity-100' : 'opacity-0'}" src="${resolved ? resolved.url : ''}" alt="${car.brand} ${car.model}" loading="lazy" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0a0f1c]/90 via-transparent to-black/30"></div>
+
+            <!-- Top Badges -->
+            <div class="absolute left-2.5 top-2.5 flex flex-wrap gap-1.5">
+              <span class="rounded-full border px-2 py-0.5 text-[10px] font-semibold backdrop-blur ${tierBadge}">${car.tier}</span>
+              <span class="rounded-full border px-2 py-0.5 text-[10px] font-medium backdrop-blur ${statusBadge}">${car.status}</span>
+            </div>
+            <div class="absolute right-2.5 top-2.5">
+              <span class="photo-badge rounded-full border ${resolved ? 'border-emerald-400/40 text-emerald-300' : 'border-slate-600/60 text-slate-300'} bg-black/70 px-2 py-0.5 text-[9px] font-semibold backdrop-blur">
+                ${resolved ? resolved.label : 'Studio Render'}
+              </span>
+            </div>
+            <div class="pointer-events-none absolute bottom-2 right-2.5 rounded-full border border-white/15 bg-black/65 px-2.5 py-0.5 text-[10px] font-semibold text-white opacity-0 backdrop-blur transition-opacity duration-300 group-hover:opacity-100">
+              📷 View Gallery
+            </div>
+          </div>
+
+          <!-- Card Body -->
+          <div class="flex flex-1 flex-col p-4">
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">${car.brand} • ${car.category}</p>
+            <h3 class="mt-0.5 font-serif text-lg font-bold leading-snug text-white">${car.model}</h3>
+
+            <!-- Pricing -->
+            <div class="mt-2.5 border-y border-slate-800/80 py-2">
+              <div class="flex items-baseline justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-slate-400">Ex-Showroom</span>
+                <span class="price-ex text-sm font-bold text-white">${fmtRange(car.minL, car.maxL)}</span>
+              </div>
+              <div class="mt-0.5 flex items-baseline justify-between gap-2">
+                <span class="text-[10px] uppercase tracking-wider text-amber-400/90">Est. Pune On-Road</span>
+                <span class="text-xs font-semibold text-amber-300">${getPuneRange(car)}</span>
+              </div>
+            </div>
+
+            <!-- 3 Concise Spec Pills -->
+            <div class="mt-3 flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+              <span class="rounded-md bg-slate-900/90 px-2 py-0.5 border border-slate-800">${car.fuel}</span>
+              <span class="rounded-md bg-slate-900/90 px-2 py-0.5 border border-slate-800">${car.power}</span>
+              <span class="rounded-md bg-slate-900/90 px-2 py-0.5 border border-slate-800">${car.fuel === 'Electric' ? car.efficiency : car.seats + ' Seats'}</span>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="no-print mt-4 flex items-center gap-2 pt-1">
+              <button type="button" onclick="openDetailModal(${car.id}, 'gallery')" class="flex-1 rounded-xl bg-slate-800/90 px-3 py-2 text-xs font-semibold text-white transition hover:bg-amber-500 hover:text-slate-950">
+                📷 Gallery &amp; Specs
+              </button>
+              <button type="button" onclick="toggleCompare(${car.id})" class="rounded-xl border px-3 py-2 text-xs font-semibold transition ${isCmp ? 'border-amber-400 bg-amber-500/20 text-amber-300' : 'border-slate-700 bg-slate-900/60 text-slate-300 hover:border-slate-500 hover:text-white'}">
+                ${isCmp ? '✓ Added' : '+ Compare'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalogue() {
+      const list = getFilteredVehicles();
+      document.getElementById("visibleCount").textContent = list.length;
+
+      const hasActiveFilter = (elSearch.value || elSearchMob.value || elBrand.value !== "ALL" || elCategory.value !== "ALL" || elFuel.value !== "ALL" || elBudget.value !== "ALL" || elTier.value !== "ALL" || elStatus.value !== "ALL");
+      elReset.classList.toggle("hidden", !hasActiveFilter);
+
+      const container = document.getElementById("catalogueContainer");
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-2xl border border-slate-800 bg-slate-900/50 p-12 text-center">
+            <p class="font-serif text-xl font-bold text-white">No vehicles match your filters</p>
+            <p class="mt-2 text-xs text-slate-400">Try clearing a filter or searching another brand or model.</p>
+            <button type="button" onclick="resetFilters()" class="mt-4 rounded-xl bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950">Reset All Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (viewMode === "grid") {
+        container.innerHTML = `<div class="cards-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">${list.map(cardHTML).join("")}</div>`;
+      } else {
+        let html = "";
+        CATEGORIES.forEach(cat => {
+          const items = list.filter(v => v.category === cat);
+          if (!items.length) return;
+          html += `
+            <section class="mb-10">
+              <div class="section-banner mb-4 flex items-center justify-between rounded-xl border border-slate-800/90 bg-gradient-to-r from-[#131b2e] to-[#0a0f1c] px-4 py-3">
+                <h2 class="font-serif text-xl font-bold text-white sm:text-2xl">${cat}</h2>
+                <span class="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-0.5 text-xs font-semibold text-amber-300">${items.length} ${items.length === 1 ? 'Model' : 'Models'}</span>
+              </div>
+              <div class="cards-grid grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                ${items.map(cardHTML).join("")}
+              </div>
+            </section>
+          `;
+        });
+        container.innerHTML = html;
+      }
+
+      attachPhotoObserver();
+    }
+
+    function resetFilters() {
+      elSearch.value = "";
+      elSearchMob.value = "";
+      elBrand.value = "ALL";
+      elCategory.value = "ALL";
+      elFuel.value = "ALL";
+      elBudget.value = "ALL";
+      elTier.value = "ALL";
+      elStatus.value = "ALL";
+      renderCatalogue();
+    }
+
+    // Sync desktop & mobile search
+    elSearch.addEventListener("input", () => { elSearchMob.value = elSearch.value; renderCatalogue(); });
+    elSearchMob.addEventListener("input", () => { elSearch.value = elSearchMob.value; renderCatalogue(); });
+    [elBrand, elCategory, elFuel, elBudget, elTier, elStatus].forEach(el => el.addEventListener("change", renderCatalogue));
+    elReset.addEventListener("click", resetFilters);
+
+    document.getElementById("viewSectionBtn").addEventListener("click", () => {
+      viewMode = "section";
+      document.getElementById("viewSectionBtn").className = "rounded-md bg-amber-500/20 px-2 py-1 font-semibold text-amber-300";
+      document.getElementById("viewGridBtn").className = "rounded-md px-2 py-1 font-medium text-slate-400 hover:text-white";
+      renderCatalogue();
+    });
+    document.getElementById("viewGridBtn").addEventListener("click", () => {
+      viewMode = "grid";
+      document.getElementById("viewGridBtn").className = "rounded-md bg-amber-500/20 px-2 py-1 font-semibold text-amber-300";
+      document.getElementById("viewSectionBtn").className = "rounded-md px-2 py-1 font-medium text-slate-400 hover:text-white";
+      renderCatalogue();
+    });
+
+    // Mobile filter collapse
+    document.getElementById("mobileFilterToggle").addEventListener("click", () => {
+      const fc = document.getElementById("filterControls");
+      fc.classList.toggle("hidden");
+      fc.classList.toggle("flex");
+    });
+
+    // =========================================================================
+    // 7. AUTO-HIDING FILTER BAR ON SCROLL
+    // =========================================================================
+    const filterBar = document.getElementById("filterBar");
+    const floatingFilterBtn = document.getElementById("floatingFilterBtn");
+    const hideFilterBtn = document.getElementById("hideFilterBtn");
+    let lastScrollY = window.scrollY || 0;
+    let isBarHidden = false;
+
+    function setBarHidden(hide) {
+      isBarHidden = hide;
+      if (hide) {
+        filterBar.style.transform = "translateY(-120%)";
+        filterBar.style.pointerEvents = "none";
+        floatingFilterBtn.classList.remove("opacity-0", "pointer-events-none", "-translate-y-4");
+        floatingFilterBtn.classList.add("opacity-100", "pointer-events-auto", "translate-y-0");
+      } else {
+        filterBar.style.transform = "translateY(0)";
+        filterBar.style.pointerEvents = "auto";
+        floatingFilterBtn.classList.add("opacity-0", "pointer-events-none", "-translate-y-4");
+        floatingFilterBtn.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0");
+      }
+      hideFilterBtn.classList.toggle("hidden", (window.scrollY || 0) <= 80);
+    }
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY || 0;
+      if (y <= 80) {
+        setBarHidden(false);
+      } else if (y > lastScrollY + 10 && !isBarHidden) {
+        setBarHidden(true);
+      } else if (y < lastScrollY - 12 && isBarHidden) {
+        setBarHidden(false);
+      }
+      lastScrollY = y;
+    }, { passive: true });
+
+    floatingFilterBtn.addEventListener("click", () => {
+      setBarHidden(false);
+      if (window.innerWidth >= 768) elSearch.focus();
+    });
+    hideFilterBtn.addEventListener("click", () => setBarHidden(true));
+
+    // =========================================================================
+    // 8. INTERACTIVE MULTI-PHOTO GALLERY + OFFICIAL PORTAL LINKS + PUNE MODAL
+    // =========================================================================
+    const OFFICIAL_SITES = {
+      "Maruti Suzuki": "https://www.marutisuzuki.com",
+      "Tata Motors": "https://cars.tatamotors.com",
+      "Mahindra": "https://auto.mahindra.com",
+      "Hyundai": "https://www.hyundai.com/in/en",
+      "Kia": "https://www.kia.com/in",
+      "Toyota": "https://www.toyotabharat.com",
+      "Honda": "https://www.hondacarindia.com",
+      "Renault": "https://www.renault.co.in",
+      "Nissan": "https://www.nissan.in",
+      "Skoda": "https://www.skoda-auto.co.in",
+      "Volkswagen": "https://www.volkswagen.co.in",
+      "MG Motor": "https://www.mgmotor.co.in",
+      "Citroen": "https://www.citroen.in",
+      "Jeep": "https://www.jeep-india.com",
+      "Isuzu": "https://www.isuzu.in",
+      "Force Motors": "https://www.forcemotors.com",
+      "BYD": "https://bydautoindia.com",
+      "VinFast": "https://vinfastauto.in",
+      "Tesla": "https://www.tesla.com/en_in",
+      "Denza": "https://www.denza.com",
+      "Mercedes-Benz": "https://www.mercedes-benz.co.in",
+      "BMW": "https://www.bmw.in",
+      "Audi": "https://www.audi.in",
+      "Volvo": "https://www.volvocars.com/in",
+      "Lexus": "https://www.lexusindia.co.in",
+      "Land Rover": "https://www.landrover.in",
+      "MINI": "https://www.mini.in",
+      "Porsche": "https://www.porsche.com/middle-east/_india_/",
+      "Lamborghini": "https://www.lamborghini.com/en-en",
+      "Ferrari": "https://www.ferrari.com/en-IN",
+      "Maserati": "https://www.maserati.com/in/en",
+      "Rolls-Royce": "https://www.rolls-roycemotorcars.com",
+      "Bentley": "https://www.bentleymotors.com",
+      "Aston Martin": "https://www.astonmartin.com",
+      "McLaren": "https://cars.mclaren.com",
+      "Lotus": "https://www.lotuscars.com"
+    };
+
+    function slugify(str) {
+      return str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+
+    function getPortalLinks(car) {
+      const bSlug = slugify(car.brand);
+      const mSlug = slugify(car.model);
+      const q = encodeURIComponent(`${car.brand} ${car.model} official press photos HD`);
+      return {
+        official: OFFICIAL_SITES[car.brand] || `https://www.google.com/search?q=${encodeURIComponent(car.brand + " India official website")}`,
+        carwale: `https://www.carwale.com/${bSlug}-cars/${mSlug}/images/`,
+        cardekho: `https://www.cardekho.com/${bSlug}/${mSlug}/pictures`,
+        googleHD: `https://www.google.com/search?tbm=isch&q=${q}`
+      };
+    }
+
+    const GALLERY_CACHE_KEY = "india_cars_gallery_cache_v1";
+    const CUSTOM_GALLERY_KEY = "india_cars_custom_gallery_v1";
+    let galleryCache = {};
+    let customGallery = {};
+    try {
+      galleryCache = JSON.parse(localStorage.getItem(GALLERY_CACHE_KEY) || "{}");
+      customGallery = JSON.parse(localStorage.getItem(CUSTOM_GALLERY_KEY) || "{}");
+    } catch (e) {}
+
+    function saveGalleryCache() { try { localStorage.setItem(GALLERY_CACHE_KEY, JSON.stringify(galleryCache)); } catch (e) {} }
+    function saveCustomGallery() { try { localStorage.setItem(CUSTOM_GALLERY_KEY, JSON.stringify(customGallery)); } catch (e) {} }
+
+    let activeModalCar = null;
+    let activeModalTab = "gallery"; // "gallery" | "specs"
+    let activeGalleryFilter = "All"; // "All" | "Exterior" | "Interior" | "Custom"
+    let activeGalleryIndex = 0;
+    let activeGalleryZoom = false;
+
+    function classifyPhotoTag(titleOrUrl) {
+      const s = (titleOrUrl || "").toLowerCase();
+      if (s.includes("interior") || s.includes("cabin") || s.includes("cockpit") || s.includes("dashboard") || s.includes("seat") || s.includes("steering")) {
+        return "Interior";
+      }
+      return "Exterior";
+    }
+
+    function getCombinedGallery(car) {
+      const list = [];
+      const seen = new Set();
+      const addItem = (url, tag, caption) => {
+        if (!url || seen.has(url)) return;
+        seen.add(url);
+        list.push({ url, tag, caption });
+      };
+
+      // 1. Custom added photos first
+      if (customPhotos[car.id]) addItem(customPhotos[car.id], "Custom", "Custom Pinned Photo");
+      (customGallery[car.id] || []).forEach((u, i) => addItem(u, "Custom", `Custom Photo #${i + 1}`));
+
+      // 2. Primary cached Wikipedia photo
+      if (photoCache[car.id] && photoCache[car.id] !== "NONE") {
+        addItem(photoCache[car.id], "Exterior", `${car.brand} ${car.model} — Wikipedia Press`);
+      }
+
+      // 3. Multi-angle Wikimedia Commons photos
+      (galleryCache[car.id] || []).forEach(item => addItem(item.url, item.tag, item.caption));
+
+      return list;
+    }
+
+    async function fetchGalleryPhotos(car) {
+      if (galleryCache[car.id] && galleryCache[car.id].length > 0) return galleryCache[car.id];
+      const found = [];
+      const seen = new Set();
+
+      const queries = [
+        `${car.brand} ${car.model}`,
+        `${car.brand} ${car.model} interior`
+      ];
+
+      for (const qText of queries) {
+        try {
+          const q = encodeURIComponent(qText);
+          const api = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${q}&gsrlimit=8&prop=imageinfo&iiprop=url&iiurlwidth=1000&format=json&origin=*`;
+          const res = await fetch(api);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+          for (const p of pages) {
+            const info = p.imageinfo && p.imageinfo[0];
+            const url = info && (info.thumburl || info.url);
+            if (!url || !isGoodPhoto(url) || seen.has(url)) continue;
+            const cleanTitle = (p.title || "").replace(/^File:/i, "").replace(/\.[^.]+$/, "").replace(/_/g, " ");
+            seen.add(url);
+            found.push({
+              url,
+              tag: classifyPhotoTag(cleanTitle + " " + qText),
+              caption: cleanTitle || `${car.brand} ${car.model}`
+            });
+            if (found.length >= 12) break;
+          }
+        } catch (e) {}
+        if (found.length >= 12) break;
+      }
+
+      galleryCache[car.id] = found;
+      saveGalleryCache();
+      return found;
+    }
+
+    function openDetailModal(carId, tab = "gallery") {
+      const car = VEHICLES.find(v => v.id === carId);
+      if (!car) return;
+      activeModalCar = car;
+      activeModalTab = tab;
+      activeGalleryFilter = "All";
+      activeGalleryIndex = 0;
+      activeGalleryZoom = false;
+
+      renderDetailModal();
+      const modal = document.getElementById("detailModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+
+      // Trigger live multi-photo fetch in background
+      fetchGalleryPhotos(car).then(() => {
+        if (activeModalCar && activeModalCar.id === car.id && activeModalTab === "gallery") {
+          renderDetailModal();
+        }
+      });
+    }
+
+    function switchModalTab(tab) {
+      activeModalTab = tab;
+      renderDetailModal();
+    }
+
+    function setGalleryFilter(filter) {
+      activeGalleryFilter = filter;
+      activeGalleryIndex = 0;
+      renderDetailModal();
+    }
+
+    function stepGallery(delta) {
+      if (!activeModalCar) return;
+      const items = getFilteredGalleryItems(activeModalCar);
+      if (!items.length) return;
+      activeGalleryIndex = (activeGalleryIndex + delta + items.length) % items.length;
+      renderDetailModal();
+    }
+
+    function selectGalleryIndex(idx) {
+      activeGalleryIndex = idx;
+      renderDetailModal();
+    }
+
+    function toggleGalleryZoom() {
+      activeGalleryZoom = !activeGalleryZoom;
+      renderDetailModal();
+    }
+
+    function getFilteredGalleryItems(car) {
+      const all = getCombinedGallery(car);
+      if (activeGalleryFilter === "All") return all;
+      return all.filter(item => item.tag === activeGalleryFilter);
+    }
+
+    function renderDetailModal() {
+      const car = activeModalCar;
+      if (!car) return;
+
+      const links = getPortalLinks(car);
+      const allItems = getCombinedGallery(car);
+      const items = getFilteredGalleryItems(car);
+      if (activeGalleryIndex >= items.length) activeGalleryIndex = 0;
+      const current = items[activeGalleryIndex] || null;
+      const isLoadingGallery = !galleryCache[car.id];
+
+      const extCount = allItems.filter(i => i.tag === "Exterior").length;
+      const intCount = allItems.filter(i => i.tag === "Interior").length;
+      const cusCount = allItems.filter(i => i.tag === "Custom").length;
+
+      const headerHTML = `
+        <div class="border-b border-slate-800 bg-[#0a0f1c]/90 px-5 pb-3 pt-4 sm:px-6">
+          <div class="pr-8">
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-amber-400">${car.brand} • ${car.category} • ${car.status}</p>
+            <div class="mt-0.5 flex flex-wrap items-baseline justify-between gap-2">
+              <h2 class="font-serif text-2xl font-bold text-white sm:text-3xl">${car.model}</h2>
+              <div class="text-right">
+                <span class="text-sm font-bold text-white">${fmtRange(car.minL, car.maxL)}</span>
+                <span class="ml-1.5 text-xs text-amber-300">(Est. Pune: ${getPuneRange(car)})</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Tabs -->
+          <div class="mt-3 flex items-center gap-2">
+            <button type="button" onclick="switchModalTab('gallery')" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${activeModalTab === 'gallery' ? 'bg-amber-500 text-slate-950' : 'border border-slate-700 bg-slate-900 text-slate-300 hover:text-white'}">
+              📷 Photo Gallery (${allItems.length})
+            </button>
+            <button type="button" onclick="switchModalTab('specs')" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${activeModalTab === 'specs' ? 'bg-amber-500 text-slate-950' : 'border border-slate-700 bg-slate-900 text-slate-300 hover:text-white'}">
+              📋 Full Specs &amp; Pune On-Road
+            </button>
+          </div>
+        </div>
+      `;
+
+      let tabBodyHTML = "";
+
+      if (activeModalTab === "gallery") {
+        tabBodyHTML = `
+          <div class="p-4 sm:p-6">
+            <!-- Filter Pills + Status -->
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${[
+                  ["All", `All Photos (${allItems.length})`],
+                  ["Exterior", `Exterior (${extCount})`],
+                  ["Interior", `Interior (${intCount})`],
+                  ["Custom", `Custom (${cusCount})`]
+                ].map(([key, label]) => `
+                  <button type="button" onclick="setGalleryFilter('${key}')" class="rounded-full px-3 py-1 text-[11px] font-semibold transition ${activeGalleryFilter === key ? 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50' : 'border border-slate-800 bg-slate-900 text-slate-400 hover:text-white'}">
+                    ${label}
+                  </button>
+                `).join("")}
+              </div>
+              ${isLoadingGallery ? `<span class="text-[11px] text-cyan-300 animate-pulse">Fetching multi-angle HD photos...</span>` : ''}
+            </div>
+
+            <!-- Hero Main Image Stage -->
+            <div class="relative overflow-hidden rounded-2xl border border-slate-800 bg-[#070b14] ${activeGalleryZoom ? 'h-[65vh]' : 'aspect-video'}">
+              ${current ? `
+                <img src="${current.url}" alt="${current.caption}" class="h-full w-full ${activeGalleryZoom ? 'object-contain' : 'object-cover'} transition-all duration-300" />
+              ` : `
+                <div class="flex h-full w-full flex-col items-center justify-center p-6">
+                  <div class="h-44 w-full max-w-md">${renderStudioSVG(car)}</div>
+                  <p class="mt-2 text-xs text-slate-400">${isLoadingGallery ? 'Loading real photos from Wikimedia Commons...' : 'No Wikimedia photos in this filter — use Official Website / CarWale / CarDekho below!'}</p>
+                </div>
+              `}
+
+              ${items.length > 1 ? `
+                <button type="button" onclick="stepGallery(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/70 px-3 py-2 text-sm font-bold text-white backdrop-blur hover:bg-amber-500 hover:text-slate-950" title="Previous (Left Arrow)">‹</button>
+                <button type="button" onclick="stepGallery(1)" class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/20 bg-black/70 px-3 py-2 text-sm font-bold text-white backdrop-blur hover:bg-amber-500 hover:text-slate-950" title="Next (Right Arrow)">›</button>
+              ` : ''}
+
+              ${current ? `
+                <div class="absolute bottom-0 left-0 right-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/90 via-black/60 to-transparent px-4 pb-3 pt-8">
+                  <p class="truncate text-xs font-medium text-slate-200">${current.caption}</p>
+                  <div class="flex shrink-0 items-center gap-2">
+                    <span class="rounded-full bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 border border-amber-400/30">${activeGalleryIndex + 1} / ${items.length}</span>
+                    <button type="button" onclick="toggleGalleryZoom()" class="rounded-full border border-white/20 bg-black/70 px-2.5 py-0.5 text-[11px] font-semibold text-white hover:bg-slate-800">
+                      ${activeGalleryZoom ? '⊡ Fit' : '⤢ Zoom'}
+                    </button>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Thumbnail Filmstrip -->
+            ${items.length > 1 ? `
+              <div class="mt-3 flex gap-2 overflow-x-auto pb-1">
+                ${items.map((item, idx) => `
+                  <button type="button" onclick="selectGalleryIndex(${idx})" class="relative h-14 w-24 shrink-0 overflow-hidden rounded-lg border-2 transition ${idx === activeGalleryIndex ? 'border-amber-400 ring-2 ring-amber-400/30' : 'border-slate-800 opacity-70 hover:opacity-100'}">
+                    <img src="${item.url}" alt="${item.caption}" class="h-full w-full object-cover" loading="lazy" />
+                  </button>
+                `).join("")}
+              </div>
+            ` : ''}
+
+            <!-- Official & Indian Auto Portal Direct Professional Photo Links -->
+            <div class="mt-4 rounded-xl border border-amber-500/30 bg-gradient-to-r from-amber-500/10 via-slate-900/80 to-cyan-500/10 p-4">
+              <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Official &amp; Pro Photo Galleries (HD Exterior &amp; Interior)</p>
+                <span class="text-[10px] text-slate-400">Opens exact model gallery in new tab</span>
+              </div>
+              <div class="mt-2.5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <a href="${links.official}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 rounded-xl border border-amber-400/40 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/25">
+                  <span>🏛 Official India Site</span>
+                </a>
+                <a href="${links.carwale}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 rounded-xl border border-sky-400/40 bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/25">
+                  <span>🚗 CarWale Photos</span>
+                </a>
+                <a href="${links.cardekho}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 rounded-xl border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25">
+                  <span>📸 CarDekho Photos</span>
+                </a>
+                <a href="${links.googleHD}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 rounded-xl border border-purple-400/40 bg-purple-500/15 px-3 py-2 text-xs font-semibold text-purple-200 transition hover:bg-purple-500/25">
+                  <span>✨ Google HD Press</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Collapsible Add Custom Photo from Official Site / CarWale / CarDekho -->
+            <details class="mt-3 rounded-xl border border-slate-800 bg-slate-900/50 p-3">
+              <summary class="cursor-pointer text-xs font-semibold text-slate-300 hover:text-white">
+                + Pin Official / CarWale / CarDekho Photo URL or Upload Local Image
+              </summary>
+              <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+                <input id="customPhotoUrlInput" type="url" placeholder="Paste direct image URL (https://...)" class="flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-amber-400 focus:outline-none" />
+                <button type="button" onclick="saveCustomUrl(${car.id})" class="rounded-lg bg-cyan-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500">Pin to Gallery</button>
+                <label class="cursor-pointer rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-center text-xs font-semibold text-slate-200 hover:bg-slate-700">
+                  Upload File
+                  <input type="file" accept="image/*" class="hidden" onchange="uploadCustomFile(${car.id}, this)" />
+                </label>
+              </div>
+            </details>
+          </div>
+        `;
+      } else {
+        const pMin = calcPune(car.minL, car.fuel);
+        const puneHTML = pMin ? `
+          <div class="mt-4 rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Estimated Pune On-Road Breakdown (Base Trim)</h4>
+              <span class="text-[10px] text-slate-400">Maharashtra • Dec 2026 Estimate</span>
+            </div>
+            <div class="mt-3 space-y-1.5 text-xs">
+              <div class="flex justify-between"><span class="text-slate-400">Ex-Showroom Price</span><span class="font-semibold text-white">${fmtPrice(pMin.exL)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">MH Road Tax (${pMin.rtoPct}%${car.fuel === 'Electric' ? ' — EV Exempt' : ''})</span><span class="text-slate-200">${fmtPrice(pMin.rto)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Registration &amp; FASTag (est.)</span><span class="text-slate-200">${fmtPrice(pMin.reg)}</span></div>
+              <div class="flex justify-between"><span class="text-slate-400">Comprehensive Insurance (est.)</span><span class="text-slate-200">${fmtPrice(pMin.ins)}</span></div>
+              ${pMin.tcs > 0 ? `<div class="flex justify-between"><span class="text-slate-400">TCS (1% above ₹10L)</span><span class="text-slate-200">${fmtPrice(pMin.tcs)}</span></div>` : ''}
+              <div class="mt-2 flex justify-between border-t border-amber-500/20 pt-2 text-sm font-bold text-amber-300">
+                <span>Est. Pune On-Road Total</span>
+                <span>${fmtPrice(pMin.total)}</span>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="mt-4 rounded-xl border border-slate-800 bg-slate-900/60 p-4 text-xs text-slate-400">
+            Ex-showroom &amp; Pune on-road pricing for this model is currently <strong class="text-white">Not verified</strong> (dealer quote / CBU order required).
+          </div>
+        `;
+
+        tabBodyHTML = `
+          <div class="p-5 sm:p-6">
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Ex-Showroom</p>
+                <p class="mt-0.5 text-sm font-bold text-white">${fmtRange(car.minL, car.maxL)}</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Body Style</p>
+                <p class="mt-0.5 text-sm font-semibold text-slate-200">${car.bodyStyle}</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Powertrain</p>
+                <p class="mt-0.5 text-sm font-semibold text-slate-200">${car.fuel}</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Max Power</p>
+                <p class="mt-0.5 text-sm font-semibold text-slate-200">${car.power}</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Transmission</p>
+                <p class="mt-0.5 text-sm font-semibold text-slate-200">${car.trans}</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Seating</p>
+                <p class="mt-0.5 text-sm font-semibold text-slate-200">${car.seats} Seater</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">${car.fuel === 'Electric' ? 'Claimed Range' : 'Claimed Mileage'}</p>
+                <p class="mt-0.5 text-sm font-semibold text-emerald-300">${car.efficiency}</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Market Tier</p>
+                <p class="mt-0.5 text-sm font-semibold text-slate-200">${car.tier}</p>
+              </div>
+              <div class="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
+                <p class="text-[10px] uppercase text-slate-400">Sale Status</p>
+                <p class="mt-0.5 text-sm font-semibold text-cyan-300">${car.status}</p>
+              </div>
+            </div>
+            ${puneHTML}
+          </div>
+        `;
+      }
+
+      document.getElementById("detailModalBody").innerHTML = headerHTML + tabBodyHTML;
+    }
+
+    function closeDetailModal() {
+      activeModalCar = null;
+      const modal = document.getElementById("detailModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveCustomUrl(carId) {
+      const url = document.getElementById("customPhotoUrlInput").value.trim();
+      if (!url) return showToast("Please paste a valid image URL.");
+      customPhotos[carId] = url;
+      saveCustom();
+      if (!customGallery[carId]) customGallery[carId] = [];
+      if (!customGallery[carId].includes(url)) customGallery[carId].unshift(url);
+      saveCustomGallery();
+      paintPhotoToDOM(carId, url, "Custom Photo");
+      updatePhotoCounter();
+      activeGalleryFilter = "All";
+      activeGalleryIndex = 0;
+      renderDetailModal();
+      showToast("Photo pinned to gallery & card!");
+    }
+
+    function uploadCustomFile(carId, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const dataUrl = e.target.result;
+        customPhotos[carId] = dataUrl;
+        saveCustom();
+        if (!customGallery[carId]) customGallery[carId] = [];
+        customGallery[carId].unshift(dataUrl);
+        saveCustomGallery();
+        paintPhotoToDOM(carId, dataUrl, "Custom Photo");
+        updatePhotoCounter();
+        activeGalleryFilter = "All";
+        activeGalleryIndex = 0;
+        renderDetailModal();
+        showToast("Local photo uploaded to gallery!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Keyboard navigation for Gallery Lightbox
+    document.addEventListener("keydown", e => {
+      if (!activeModalCar) return;
+      if (e.key === "Escape") closeDetailModal();
+      else if (activeModalTab === "gallery" && e.key === "ArrowLeft") stepGallery(-1);
+      else if (activeModalTab === "gallery" && e.key === "ArrowRight") stepGallery(1);
+    });
+
+    // =========================================================================
+    // 9. 4-CAR SIDE-BY-SIDE COMPARISON
+    // =========================================================================
+    function toggleCompare(carId) {
+      const idx = compareIds.indexOf(carId);
+      if (idx > -1) {
+        compareIds.splice(idx, 1);
+      } else {
+        if (compareIds.length >= 4) return showToast("You can compare up to 4 vehicles at once.");
+        compareIds.push(carId);
+      }
+      updateCompareDrawer();
+      renderCatalogue();
+    }
+
+    function clearCompare() {
+      compareIds = [];
+      updateCompareDrawer();
+      renderCatalogue();
+    }
+
+    function updateCompareDrawer() {
+      const drawer = document.getElementById("compareDrawer");
+      document.getElementById("compareCount").textContent = compareIds.length;
+      if (compareIds.length === 0) {
+        drawer.classList.add("hidden");
+        return;
+      }
+      drawer.classList.remove("hidden");
+      document.getElementById("compareChips").innerHTML = compareIds.map(id => {
+        const c = VEHICLES.find(v => v.id === id);
+        return `
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-slate-900 px-3 py-1 text-xs text-white">
+            <span>${c.brand} ${c.model}</span>
+            <button type="button" onclick="toggleCompare(${id})" class="text-slate-400 hover:text-rose-400">✕</button>
+          </span>
+        `;
+      }).join("");
+    }
+
+    function openCompareModal() {
+      if (compareIds.length < 2) return showToast("Select at least 2 vehicles to compare.");
+      const cars = compareIds.map(id => VEHICLES.find(v => v.id === id));
+      const rows = [
+        ["Category", c => c.category],
+        ["Tier / Status", c => `${c.tier} • ${c.status}`],
+        ["Ex-Showroom", c => fmtRange(c.minL, c.maxL)],
+        ["Est. Pune On-Road", c => getPuneRange(c)],
+        ["Fuel / Powertrain", c => c.fuel],
+        ["Max Power", c => c.power],
+        ["Transmission", c => c.trans],
+        ["Seating", c => `${c.seats} Seater`],
+        ["Mileage / EV Range", c => c.efficiency]
+      ];
+
+      document.getElementById("compareModalBody").innerHTML = `
+        <table class="w-full min-w-[600px] border-collapse text-left text-xs">
+          <thead>
+            <tr class="border-b border-slate-800">
+              <th class="p-3 text-slate-400">Specification</th>
+              ${cars.map(c => `<th class="p-3 font-serif text-base text-white">${c.brand}<br><span class="text-amber-300">${c.model}</span></th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map(([label, fn]) => `
+              <tr class="border-b border-slate-800/60 hover:bg-slate-900/40">
+                <td class="p-3 font-semibold text-slate-400">${label}</td>
+                ${cars.map(c => `<td class="p-3 text-slate-200">${fn(c)}</td>`).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      const m = document.getElementById("compareModal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeCompareModal() {
+      const m = document.getElementById("compareModal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 10. TOAST & INITIALIZATION
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-2");
+      t.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.add("opacity-0", "translate-y-2");
+        t.classList.remove("opacity-100", "translate-y-0");
+      }, 2800);
+    }
+
+    document.getElementById("detailModal").addEventListener("click", e => { if (e.target.id === "detailModal") closeDetailModal(); });
+    document.getElementById("compareModal").addEventListener("click", e => { if (e.target.id === "compareModal") closeCompareModal(); });
+
+    // Boot
+    updatePhotoCounter();
+    renderCatalogue();
+  </script>
+</body>
+</html>
